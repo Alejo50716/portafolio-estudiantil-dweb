@@ -2,6 +2,6 @@
 
 **Nota aproximada:** 78.
 
-La evaluación oral me recordó la importancia de comprender los conceptos para poder explicarlos con claridad, no solo aplicarlos en los ejercicios. Para mejorar, prepararía ejemplos, repasaría los temas con anticipación y practicaría cómo explicar cada paso.
+La planificación ubicaba el primer parcial durante el módulo II, dedicado a HTML5 y CSS3. Repasar la estructura de las páginas y la aplicación de estilos me ayudó a organizar mejor las ideas antes de explicarlas.
 
-**Temas evaluados y aspectos dominados o pendientes:** por confirmar según la evaluación correspondiente.
+Para mejorar, practicaría la explicación oral con ejemplos breves de etiquetas, formularios y selectores, y dedicaría más tiempo a responder preguntas sin depender de apuntes. Los temas concretos evaluados y lo que dominé necesitan confirmación personal.
