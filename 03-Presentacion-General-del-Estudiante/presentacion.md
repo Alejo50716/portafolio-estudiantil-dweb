@@ -1,12 +1,7 @@
-# Presentación General del Estudiante
+# Presentación general del estudiante
 
-## Descripción personal
-(Adjunta aquí tu foto reciente)
+Mi nombre es Alejandro Jesús Sáenz Rivier, estudiante de la Universidad Tecnológica de Panamá. Entre mis pasatiempos están estudiar y hacer deporte.
 
-- **Nombre completo:**
-- **Hobbies o pasatiempos:**
-- **¿Quién soy?:**
+## Expectativas del curso
 
-## Mis expectativas del curso
-- **¿Qué espero aprender en Desarrollo Web?:**
-- **Objetivos y expectativas de aprendizaje:**
+Esperaba aprender a construir páginas web y comprender cómo se integran su presentación, la programación del servidor y las bases de datos. También quería desarrollar habilidades para trabajar en equipo y organizar mis proyectos con Git y GitHub.

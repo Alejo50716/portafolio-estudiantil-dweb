@@ -1,0 +1,12 @@
+{
+  "integrante_a": {
+    "nombre": "Ariel Jimenez",
+    "github_user": "arieljimenezthx-glitch",
+    "rol": "Lider de Integracion"
+  },
+  "integrante_b": {
+    "nombre": "Alejandro Saenz",
+    "github_user": "alejo50716",
+    "rol": "Desarrollador Secundario"
+  }
+}

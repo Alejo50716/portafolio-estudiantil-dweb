@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Módulo III · Unidad I: Desarrollo de Aplicaciones Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#16263d;--mut:#586b82;--line:#d5dfeb;--ac:#0b7f86;--acs:#d9f1f2;--ph:#5b4fd6;--ok:#13804a;--oks:#dff5e8;--ko:#b3261e;--kos:#fbe4e2;--code:#15202f;--codet:#d8e6f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1826;--card:#172336;--ink:#e6eef8;--mut:#9db0c6;--line:#2a3b53;--ac:#4fd1d6;--acs:#17363c;--ph:#9a90ff;--ok:#5fd596;--oks:#143827;--ko:#ff8a80;--kos:#3e1f1f;--code:#0b121d}}
+:root[data-theme="dark"]{--bg:#0f1826;--card:#172336;--ink:#e6eef8;--mut:#9db0c6;--line:#2a3b53;--ac:#4fd1d6;--acs:#17363c;--ph:#9a90ff;--ok:#5fd596;--oks:#143827;--ko:#ff8a80;--kos:#3e1f1f;--code:#0b121d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .6em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav button.done::after{content:" ✓"}
+main{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.hero{padding:26px 0}.hero h1{font-size:clamp(30px,6vw,52px);font-weight:800}
+.pill{display:inline-block;background:var(--acs);color:var(--ac);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+@media(max-width:640px){.duo{grid-template-columns:1fr}}
+pre{background:var(--code);color:var(--codet);border-radius:10px;padding:14px 16px;margin:0;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.cap{font-size:13px;color:var(--mut);margin:0 0 6px;font-weight:600}
+.tabs{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:7px 14px;font:600 15px Sora,system-ui,sans-serif;cursor:pointer}
+.tabs button.on{border-color:var(--ph);background:var(--ph);color:#fff}
+.lv{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ph);border-radius:12px;padding:16px 18px;max-width:72ch}
+.lv p{margin:0 0 .7em}.lv p:last-child{margin:0}
+.ex{margin:22px 0}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.qz .t{font-size:13px;font-weight:700;color:var(--ph)}
+.qz p{margin:4px 0 10px;font-weight:600}
+.op{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.op:hover:not(:disabled){border-color:var(--ac)}
+.op.ok{border-color:var(--ok);background:var(--oks)}.op.ko{border-color:var(--ko);background:var(--kos)}
+.op:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:8px;font-size:15px;color:var(--mut);display:none}
+.score{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);background:var(--acs);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;margin-bottom:12px;z-index:2}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.btn{border:0;border-radius:10px;padding:10px 20px;font:700 16px Sora,system-ui,sans-serif;cursor:pointer;background:var(--ac);color:#fff}
+.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+@media(max-width:480px){.foot .btn{padding:10px 12px;font-size:14px}}
+button:focus-visible{outline:3px solid var(--ph);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* menú vertical */
+body{padding-left:270px}
+header{position:static;border:0;background:none}
+.bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:9;height:4px}
+nav{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));left:0;bottom:0;width:270px;flex-direction:column;align-items:stretch;gap:3px;overflow-y:auto;overflow-x:hidden;padding:14px 10px 90px;background:var(--card);border-right:1px solid var(--line);z-index:6;transition:transform .25s}
+nav button{text-align:left;border:0;border-radius:10px;background:transparent;padding:9px 12px;font-size:15px;white-space:normal;line-height:1.35}
+nav button:hover{background:var(--acs)}
+nav button.on{background:var(--ac);color:#fff}
+.foot{left:270px}
+.score{top:12px}
+#mn{display:none;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:8;padding:7px 14px;font-size:14px;background:var(--card)}
+@media(max-width:860px){body{padding-left:0}.foot{left:0}main{padding-top:56px}#mn{display:block}nav{transform:translateX(-100%);box-shadow:none;width:min(300px,85vw)}nav.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}}
+</style>
+</head>
+<body>
+<header><div class="bar"><i id="pb"></i></div><nav id="nav"></nav></header>
+<button class="btn g" id="mn">☰ Menú</button>
+<main id="app"></main>
+<div class="foot"><button class="btn g" id="pv">← Anterior</button><button class="btn g" id="th" aria-label="Cambiar tema"></button><button class="btn" id="nx">Siguiente →</button></div>
+<script>
+const Q=(t,q,o,a,e)=>({t,q,o,a,e});
+const S=[
+{n:'3.1 Introducción',lv:[
+`<p>Una <b>aplicación web</b> es un programa que usas desde el navegador, sin instalar nada: Gmail, tu banco en línea o la plataforma de tu universidad.</p><p>Cuando escribes una dirección, tu navegador le <b>pide</b> una página a otra computadora, y esa computadora le <b>responde</b>. Eso es todo el truco.</p>`,
+`<p>Una página <b>estática</b> siempre muestra lo mismo (HTML fijo). Una <b>dinámica</b> cambia según la hora, el usuario o los datos guardados.</p><p><b>PHP</b> es el lenguaje que hace esa magia: corre en el servidor, arma el HTML y el navegador solo recibe el resultado. Nunca ve tu código PHP.</p>`,
+`<p>HTTP no tiene memoria: cada petición es independiente. Por eso existen las <b>sesiones</b> y las <b>cookies</b> para recordar quién eres.</p><p>Una app web profesional también incluye seguridad (validar entradas, HTTPS) y crece de "sitio" a "aplicación" a "servicio/API" que otras apps consumen.</p>`],
+code:['hola.php (se ejecuta en el servidor)',`<?php
+$hora = date("H");
+$saludo = $hora < 12 ? "Buenos días" : "Buenas tardes";
+?>
+<h1><?= $saludo ?>, estudiante</h1>`],
+qs:[Q('Teoría','¿Qué distingue a una página dinámica de una estática?',['Tiene más colores','Su contenido se genera en el servidor según datos o usuario','Se abre sin navegador'],1,'La dinámica se construye en cada petición; la estática es un archivo fijo.'),
+Q('Práctica','Si hola.php contiene &lt;?= date("Y") ?&gt;, ¿qué recibe el navegador?',['El texto &lt;?= date("Y") ?&gt; tal cual','Solo el año, por ejemplo 2026','Un archivo .php para descargar'],1,'PHP se ejecuta en el servidor y solo envía el resultado (HTML/texto).')]},
+{n:'3.2 Cliente/Servidor',lv:[
+`<p>El <b>cliente</b> es quien pide (tu navegador). El <b>servidor</b> es quien responde (una computadora siempre encendida).</p><p>Piensa en un restaurante: tú eres el cliente, el mesero lleva tu pedido y la cocina (el servidor) prepara el plato.</p>`,
+`<p>El cliente envía una <b>petición HTTP</b> (GET para pedir, POST para enviar datos) y el servidor devuelve una <b>respuesta</b> con un código: 200 (todo bien), 404 (no existe), 500 (falló el servidor).</p><p>Ruta típica: navegador → DNS → servidor web (Apache/Nginx) → PHP → MySQL → HTML de vuelta.</p>`,
+`<p>Arquitectura en <b>capas</b>: presentación (HTML/CSS/JS), lógica (PHP) y datos (MySQL). En 2 capas el cliente habla directo con la base; en 3 capas el servidor intermedia, y es lo recomendable.</p><p>A escala se añaden balanceadores de carga, cachés y se separan servidores web y de datos.</p>`],
+code:['Formulario (cliente) → login.php (servidor)',`<!-- cliente -->
+<form method="post" action="login.php">
+  <input name="correo" type="email">
+  <button>Entrar</button>
+</form>
+
+<?php // login.php (servidor)
+$correo = $_POST['correo'] ?? '';
+echo "Recibí: " . htmlspecialchars($correo);`],
+qs:[Q('Teoría','¿Quién inicia siempre la comunicación HTTP?',['El servidor','El cliente, con una petición','La base de datos'],1,'El servidor solo responde; el cliente es quien pide.'),
+Q('Práctica','Escribes una URL de una página que no existe. ¿Qué código suele devolver el servidor?',['200','404','500'],1,'404 = Not Found. El 500 indica un error interno del servidor.')]},
+{n:'3.3 Estructura de una app',lv:[
+`<p>Toda app web tiene tres partes: lo que <b>ves</b> (frontend: HTML, CSS, JS), lo que <b>piensa</b> (backend: PHP) y donde se <b>guarda</b> (base de datos).</p><p>Es como un cuerpo: la cara, el cerebro y la memoria.</p>`,
+`<p>Conviene ordenar el proyecto en carpetas y <b>separar la lógica de la presentación</b>: no mezcles consultas SQL dentro del HTML. Usa un solo punto de entrada (index.php) y carpetas para CSS, JS e imágenes.</p>`,
+`<p>Patrón <b>MVC</b> (Modelo-Vista-Controlador) y <i>front controller</i>. Solo la carpeta <code>public/</code> debe ser accesible desde la web; credenciales y código viven fuera. Con Composer y autoload (PSR-4) cargas clases sin <code>require</code> manuales.</p>`],
+code:['Estructura recomendada',`proyecto/
+├── public/          ← única carpeta visible en la web
+│   ├── index.php
+│   ├── css/  js/  img/
+├── src/             ← lógica en PHP (modelos, controladores)
+├── views/           ← plantillas HTML con poco PHP
+├── config/
+│   └── db.php       ← credenciales fuera de public/
+└── .env`],
+qs:[Q('Teoría','¿Qué capa guarda los datos de forma permanente?',['Frontend','Backend (PHP)','Base de datos'],2,'PHP procesa; la base de datos persiste la información.'),
+Q('Práctica','¿Dónde es más seguro guardar la contraseña de la base de datos?',['En un archivo fuera de la carpeta pública','Dentro del HTML','En un comentario de index.php'],0,'Lo público puede descargarse; las credenciales deben quedar fuera de public/.')]},
+{n:'3.4.1 Hosting',lv:[
+`<p><b>Hosting</b> es alquilar espacio en una computadora siempre encendida y conectada a internet, para que tu sitio sea visible al mundo. Es como alquilar un local comercial para tu tienda.</p>`,
+`<p>Tipos: <b>compartido</b> (barato, muchos sitios juntos), <b>VPS</b> (tu propio espacio virtual), <b>nube</b> (crece según demanda) y <b>dedicado</b> (máquina solo para ti).</p><p>Para PHP revisa: versión de PHP, extensiones activadas (por ejemplo pdo_mysql, que explicamos abajo), Apache/Nginx, certificado SSL y acceso por FTP/SSH. Para practicar en tu PC usa XAMPP o <code>php -S localhost:8000</code>.</p><p><b>Términos nuevos:</b> <b>MySQL</b> es el programa que guarda y organiza los datos de tu app (la base de datos). Una <b>extensión</b> es un complemento que le da a PHP una habilidad extra. <b>PDO</b> es la extensión que permite a PHP conversar con MySQL: si el hosting no la tiene activada, tu app no podrá guardar ni leer datos. Los veremos a fondo en 3.4.3.</p>`,
+`<p>Separa ambientes (desarrollo, pruebas, producción), despliega con Git/CI, activa <b>OPcache</b> y PHP-FPM, y programa <b>respaldos</b> y monitoreo. Escalar puede ser vertical (más máquina) u horizontal (más máquinas).</p>`],
+code:['info.php: verifica el entorno del servidor',`<?php
+phpinfo(); // versión de PHP, extensiones, configuración
+// ¡Bórralo en producción: revela datos sensibles!`],
+qs:[Q('Teoría','¿Qué tipo de hosting comparte los recursos de un servidor con muchos sitios?',['Dedicado','Compartido','VPS'],1,'El compartido es el más económico porque divide el servidor entre muchos clientes.'),
+Q('Práctica','Tu app PHP guardará datos en MySQL (la base de datos) usando PDO (la extensión que conecta PHP con MySQL). ¿Qué verificas en el hosting?',['Que la extensión pdo_mysql esté activada','Que tenga Photoshop','Que sea gratis'],0,'Sin la extensión, PHP no podrá conectarse a MySQL con PDO.')]},
+{n:'3.4.2 Dominio',lv:[
+`<p>Un <b>dominio</b> es el nombre fácil de tu sitio (<code>ejemplo.com</code>) en lugar de un número difícil. Es como guardar "Mamá" en tu celular en vez de memorizar su número.</p>`,
+`<p>Partes: <code>app.utp.ac.pa</code> → <b>subdominio</b> (app), nombre (utp) y <b>TLD</b> (.ac.pa). El sistema <b>DNS</b> traduce el nombre a la dirección IP del servidor. Se registra cada año en un registrador y se apunta con registros <b>A</b> (IP), <b>CNAME</b> (alias) y <b>MX</b> (correo).</p>`,
+`<p>Los cambios de DNS tardan en <b>propagarse</b> según el TTL. Activa <b>HTTPS</b> con certificado TLS (p. ej. Let's Encrypt), usa registros TXT (SPF/DKIM) para el correo y un CDN delante para velocidad y protección.</p>`],
+code:['Consultar el DNS desde PHP',`<?php
+echo gethostbyname('example.com');
+// Devuelve la IP que corresponde al dominio`],
+qs:[Q('Teoría','¿Qué servicio traduce un nombre de dominio a una dirección IP?',['DNS','SQL','FTP'],0,'DNS = Domain Name System, la "agenda telefónica" de internet.'),
+Q('Práctica','En app.tienda.com.pa, ¿cuál es el subdominio?',['tienda','app','pa'],1,'El subdominio es la parte a la izquierda del dominio principal.')]},
+{n:'3.4.3 Base de datos',lv:[
+`<p>Una <b>base de datos</b> es como un Excel gigante y muy ordenado: tiene <b>tablas</b>, <b>filas</b> (registros) y <b>columnas</b> (campos). Tu app le pide datos y se los guarda. <b>MySQL</b> es el programa de base de datos que usaremos, y <b>PDO</b> es la herramienta de PHP para hablar con él.</p>`,
+`<p>Con <b>MySQL/MariaDB</b> usas SQL: <code>SELECT</code> (leer), <code>INSERT</code> (crear), <code>UPDATE</code> (modificar), <code>DELETE</code> (borrar): el famoso <b>CRUD</b>. PHP se conecta con <b>PDO</b>.</p>`,
+`<p>Usa siempre <b>consultas preparadas</b> para evitar la <b>inyección SQL</b>. Diseña tablas normalizadas, crea <b>índices</b> en columnas de búsqueda, usa transacciones y guarda contraseñas con <code>password_hash()</code>, nunca en texto plano.</p>`],
+code:['Consulta segura con PDO',`<?php
+$pdo = new PDO('mysql:host=localhost;dbname=clinica;charset=utf8mb4',
+               'usuario', 'clave');
+$st = $pdo->prepare('SELECT nombre FROM pacientes WHERE cedula = ?');
+$st->execute([$_POST['cedula']]);
+$paciente = $st->fetch();`],
+qs:[Q('Teoría','¿Por qué usar consultas preparadas?',['Para que el código sea más corto','Para evitar la inyección SQL','Para no necesitar base de datos'],1,'Separan el SQL de los datos del usuario, bloqueando ataques.'),
+Q('Práctica','¿Qué sentencia SQL agrega una fila nueva a una tabla?',['SELECT','INSERT','DELETE'],1,'INSERT crea registros; SELECT solo los lee.')]}
+];
+const F=[
+Q('Final','¿Qué es una aplicación web?',['Un programa que se usa desde el navegador','Un programa solo de escritorio','Un tipo de hosting'],0,'Se accede por el navegador sin instalar nada.'),
+Q('Final','¿Dónde se ejecuta el código PHP?',['En el navegador del usuario','En el servidor','En el teléfono'],1,'El navegador solo recibe el HTML resultante.'),
+Q('Final','En el modelo cliente/servidor, el servidor...',['Pide las páginas','Responde a las peticiones','Muestra los estilos'],1,'El cliente pide; el servidor responde.'),
+Q('Final','¿Qué método HTTP es el indicado para enviar un formulario con contraseña?',['GET','POST','404'],1,'POST no expone los datos en la URL (aun así, usa HTTPS).'),
+Q('Final','¿Cuál es la arquitectura recomendada de una app web?',['Tres capas: presentación, lógica y datos','Todo en un solo archivo','Solo HTML'],0,'Separar capas facilita mantenimiento y seguridad.'),
+Q('Final','¿Qué carpeta debería ser la única accesible desde la web?',['config/','public/','src/'],1,'Así proteges código y credenciales.'),
+Q('Final','Necesitas que tu sitio PHP esté en internet. ¿Qué contratas primero?',['Un hosting','Un antivirus','Un editor de fotos'],0,'El hosting aloja los archivos y el servidor que los sirve.'),
+Q('Final','El DNS sirve para...',['Guardar datos de usuarios','Traducir dominios a direcciones IP','Compilar PHP'],1,'Convierte nombres legibles en IPs.'),
+Q('Final','¿Qué función de PHP protege las contraseñas antes de guardarlas?',['echo()','password_hash()','phpinfo()'],1,'Genera un hash seguro; nunca guardes contraseñas en texto plano.'),
+Q('Final','¿Qué ataque previenen las consultas preparadas?',['Inyección SQL','Fallo de energía','Spam por correo'],0,'El SQL y los datos viajan por separado.')];
+const app=document.getElementById('app'),nav=document.getElementById('nav'),pb=document.getElementById('pb');
+const T=['Portada',...S.map(s=>s.n),'Evaluación final'];
+let cur=0,lv={},done={},fin={};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function quiz(qs,id){return qs.map((q,i)=>`<div class="qz" data-id="${id}-${i}" data-a="${q.a}" data-e="${q.e.replace(/"/g,'&quot;')}"><span class="t">${q.t}</span><p>${q.q}</p>${q.o.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}<div class="fb"></div></div>`).join('')}
+function render(){
+ nav.innerHTML=T.map((t,i)=>`<button class="${i==cur?'on':''} ${done[i]?'done':''}" data-i="${i}">${t}</button>`).join('');
+ nav.classList.remove('open');nav.children[cur].scrollIntoView({block:'nearest'});pb.style.width=(cur/(T.length-1)*100)+'%';
+ document.getElementById('pv').disabled=cur==0;
+ document.getElementById('nx').disabled=cur==T.length-1;
+ let h='';
+ if(cur==0){h=`<div class="hero"><span class="pill">Módulo III · Programación de Aplicaciones Web</span><h1>Unidad I: Desarrollo de Aplicaciones Web</h1><p>Un recorrido de cero a experto: cada tema empieza con ideas simples y termina con lo que hacen los profesionales. Después de cada punto, practica con preguntas teóricas y prácticas.</p><div class="duo"><div><p class="cap">Lo que escribes (PHP, en el servidor)</p><pre>${esc('<?php\n$nombre = "Ana";\necho "<h1>Hola, $nombre</h1>";')}</pre></div><div><p class="cap">Lo que recibe el navegador (HTML)</p><pre>${esc('<h1>Hola, Ana</h1>')}</pre></div></div><button class="btn" onclick="go(1)">Comenzar →</button></div>`}
+ else if(cur<T.length-1){const s=S[cur-1],L=lv[cur]||0;
+  h=`<h2>${s.n}</h2><div class="tabs">${['Desde cero','Intermedio','Experto'].map((x,i)=>`<button class="${i==L?'on':''}" data-l="${i}">${i+1}. ${x}</button>`).join('')}</div><div class="lv">${s.lv[L]}</div><div class="ex"><p class="cap">Ejemplo · ${s.code[0]}</p><pre>${esc(s.code[1])}</pre></div><h3>Practica</h3>${quiz(s.qs,'s'+cur)}`}
+ else{h=`<h2>Evaluación final</h2><p>10 preguntas para cerrar la unidad.</p><div class="score" id="sc">Aciertos: 0 / 10</div>${quiz(F,'f')}`}
+ app.innerHTML=h;scrollTo(0,0);
+}
+function go(i){cur=Math.max(0,Math.min(T.length-1,i));render()}
+document.getElementById('pv').onclick=()=>go(cur-1);
+document.getElementById('nx').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+app.onclick=e=>{
+ const t=e.target.closest('[data-l]');if(t){lv[cur]=+t.dataset.l;const y=scrollY;render();scrollTo(0,y);return}
+ const o=e.target.closest('.op');if(!o)return;
+ const q=o.closest('.qz'),a=+q.dataset.a,j=+o.dataset.j,ok=j==a;
+ q.querySelectorAll('.op').forEach((b,k)=>{b.disabled=true;if(k==a)b.classList.add('ok');else if(k==j)b.classList.add('ko')});
+ const fb=q.querySelector('.fb');fb.style.display='block';fb.textContent=(ok?'¡Correcto! ':'Casi. ')+q.dataset.e;
+ if(cur==T.length-1){fin[q.dataset.id]=ok;const n=Object.values(fin).filter(Boolean).length,c=Object.keys(fin).length;
+  document.getElementById('sc').textContent='Aciertos: '+n+' / 10'+(c==10?(n>=9?' · ¡Excelente, dominas el tema!':n>=6?' · Buen trabajo, repasa los puntos fallados.':' · Repasa la unidad y vuelve a intentarlo.'):'')}
+ else{done[cur]=app.querySelectorAll('.op:disabled').length>=S[cur-1].qs.length*3;nav.children[cur].classList.toggle('done',!!done[cur])}
+};
+const th=document.getElementById('th'),R=document.documentElement,isD=()=>(R.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))=='dark',lab=()=>th.textContent=isD()?'☀️ Claro':'🌙 Oscuro';
+th.onclick=()=>{R.dataset.theme=isD()?'light':'dark';lab()};lab();
+document.getElementById('mn').onclick=()=>nav.classList.toggle('open');
+render();
+</script>
+</body>
+</html>

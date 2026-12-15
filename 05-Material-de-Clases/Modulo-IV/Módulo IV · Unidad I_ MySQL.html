@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Módulo IV · Unidad I: MySQL</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#16263d;--mut:#586b82;--line:#d5dfeb;--ac:#0b7f86;--acs:#d9f1f2;--ph:#5b4fd6;--ok:#13804a;--oks:#dff5e8;--ko:#b3261e;--kos:#fbe4e2;--code:#15202f;--codet:#d8e6f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1826;--card:#172336;--ink:#e6eef8;--mut:#9db0c6;--line:#2a3b53;--ac:#4fd1d6;--acs:#17363c;--ph:#9a90ff;--ok:#5fd596;--oks:#143827;--ko:#ff8a80;--kos:#3e1f1f;--code:#0b121d}}
+:root[data-theme="dark"]{--bg:#0f1826;--card:#172336;--ink:#e6eef8;--mut:#9db0c6;--line:#2a3b53;--ac:#4fd1d6;--acs:#17363c;--ph:#9a90ff;--ok:#5fd596;--oks:#143827;--ko:#ff8a80;--kos:#3e1f1f;--code:#0b121d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .6em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav button.done::after{content:" ✓"}
+main{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.hero{padding:26px 0}.hero h1{font-size:clamp(30px,6vw,52px);font-weight:800}
+.pill{display:inline-block;background:var(--acs);color:var(--ac);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+@media(max-width:640px){.duo{grid-template-columns:1fr}}
+pre{background:var(--code);color:var(--codet);border-radius:10px;padding:14px 16px;margin:0;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.cap{font-size:13px;color:var(--mut);margin:0 0 6px;font-weight:600}
+.tabs{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:7px 14px;font:600 15px Sora,system-ui,sans-serif;cursor:pointer}
+.tabs button.on{border-color:var(--ph);background:var(--ph);color:#fff}
+.lv{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ph);border-radius:12px;padding:16px 18px;max-width:72ch}
+.lv p{margin:0 0 .7em}.lv p:last-child{margin:0}
+.ex{margin:22px 0}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.qz .t{font-size:13px;font-weight:700;color:var(--ph)}
+.qz p{margin:4px 0 10px;font-weight:600}
+.op{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.op:hover:not(:disabled){border-color:var(--ac)}
+.op.ok{border-color:var(--ok);background:var(--oks)}.op.ko{border-color:var(--ko);background:var(--kos)}
+.op:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:8px;font-size:15px;color:var(--mut);display:none}
+.score{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);background:var(--acs);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;margin-bottom:12px;z-index:2}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.btn{border:0;border-radius:10px;padding:10px 20px;font:700 16px Sora,system-ui,sans-serif;cursor:pointer;background:var(--ac);color:#fff}
+.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+@media(max-width:480px){.foot .btn{padding:10px 12px;font-size:14px}}
+button:focus-visible{outline:3px solid var(--ph);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* menú vertical */
+body{padding-left:270px}
+header{position:static;border:0;background:none}
+.bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:9;height:4px}
+nav{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));left:0;bottom:0;width:270px;flex-direction:column;align-items:stretch;gap:3px;overflow-y:auto;overflow-x:hidden;padding:14px 10px 90px;background:var(--card);border-right:1px solid var(--line);z-index:6;transition:transform .25s}
+nav button{text-align:left;border:0;border-radius:10px;background:transparent;padding:9px 12px;font-size:15px;white-space:normal;line-height:1.35}
+nav button:hover{background:var(--acs)}
+nav button.on{background:var(--ac);color:#fff}
+.foot{left:270px}
+.score{top:12px}
+#mn{display:none;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:8;padding:7px 14px;font-size:14px;background:var(--card)}
+@media(max-width:860px){body{padding-left:0}.foot{left:0}main{padding-top:56px}#mn{display:block}nav{transform:translateX(-100%);box-shadow:none;width:min(300px,85vw)}nav.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}}
+</style>
+</head>
+<body>
+<header><div class="bar"><i id="pb"></i></div><nav id="nav"></nav></header>
+<button class="btn g" id="mn">☰ Menú</button>
+<main id="app"></main>
+<div class="foot"><button class="btn g" id="pv">← Anterior</button><button class="btn g" id="th" aria-label="Cambiar tema"></button><button class="btn" id="nx">Siguiente →</button></div>
+<script>
+const Q=(t,q,o,a,e)=>({t,q,o,a,e});
+const t=(q,o,a,e)=>Q('Teoría',q,o,a,e),p=(q,o,a,e)=>Q('Práctica',q,o,a,e);
+const D=(n,a,b,c,ct,cs,qs)=>({n,lv:[a,b,c].map(x=>'<p>'+x+'</p>'),code:[ct,cs],qs});
+const S=[
+D(`4.1 Instalación y configuración`,
+`<b>MySQL</b> es un programa que guarda tus datos ordenados en tablas, como un Excel gigante que otros programas (como PHP) pueden consultar. Si ya instalaste XAMPP, MySQL ya está en tu computadora: solo hay que iniciarlo.`,
+`En el panel de XAMPP pulsa <b>Start</b> en MySQL (escucha en el puerto <b>3306</b>). El usuario por defecto es <code>root</code> sin contraseña (solo para practicar). Desde la terminal: <code>mysql -u root -p</code>. XAMPP incluye <b>MariaDB</b>, una versión totalmente compatible.`,
+`En producción: pon contraseña a <code>root</code>, crea un usuario por aplicación con privilegios mínimos (<code>GRANT</code>), usa <code>utf8mb4</code>, no expongas el puerto 3306 a internet y respalda con <code>mysqldump</code>.`,
+`Crear la base y un usuario propio`,`-- Crear base de datos y usuario con permisos limitados
+CREATE DATABASE clinica CHARACTER SET utf8mb4;
+CREATE USER 'app'@'localhost' IDENTIFIED BY 'ClaveSegura#1';
+GRANT SELECT, INSERT, UPDATE, DELETE ON clinica.* TO 'app'@'localhost';`,
+[t(`¿Qué es MySQL?`,[`Un programa que guarda datos en tablas`,`Un navegador web`,`Un editor de imágenes`],0,`Es un sistema gestor de bases de datos.`),
+p(`¿En qué puerto escucha MySQL por defecto?`,[`80`,`3306`,`8080`],1,`El 80 es del servidor web (HTTP); MySQL usa el 3306.`)]),
+D(`4.2 / 4.2.1 Herramientas: phpMyAdmin`,
+`Para manejar MySQL no tienes que escribir todo en comandos: existen programas con botones. <b>phpMyAdmin</b> se usa desde el navegador; en XAMPP lo abres en <code>http://localhost/phpmyadmin</code>.`,
+`Con phpMyAdmin puedes crear bases de datos y tablas, insertar filas, ejecutar SQL en la pestaña <b>SQL</b>, importar y exportar respaldos (<code>.sql</code>) y administrar usuarios. Casi todos los hostings (cPanel) lo incluyen.`,
+`Es excelente para tareas rápidas, pero en producción protégelo (contraseña fuerte, acceso por IP, HTTPS) o elimínalo del servidor. Exporta la estructura en SQL para guardarla en Git.`,
+`Comandos básicos en la pestaña SQL`,`-- Pestaña "SQL" de phpMyAdmin
+SHOW DATABASES;
+USE clinica;
+SHOW TABLES;`,
+[t(`¿Cómo se accede a phpMyAdmin?`,[`Desde el navegador, en localhost/phpmyadmin`,`Con un cable especial`,`Solo desde Word`],0,`Es una aplicación web escrita en PHP.`),
+p(`Necesitas un respaldo de tu base. ¿Qué haces en phpMyAdmin?`,[`Borrar la base`,`Exportar en formato SQL`,`Reiniciar la PC`],1,`La opción Exportar genera un archivo .sql con tu base.`)]),
+D(`4.2.2 MySQL Workbench`,
+`<b>MySQL Workbench</b> es un programa que se instala en tu computadora para trabajar con MySQL de forma visual. Además de ejecutar consultas, te deja <b>dibujar</b> tus tablas.`,
+`Primero creas una <b>conexión</b> (host <code>localhost</code>, puerto 3306, usuario <code>root</code>). Incluye un editor SQL con colores, un modelador de diagramas <b>EER</b> (tablas y relaciones) y puede generar el script de la base desde tu dibujo (<i>Forward Engineer</i>).`,
+`<i>Reverse Engineer</i> (de la base existente al diagrama), comparación de esquemas, monitoreo de rendimiento y conexión a servidores remotos por túnel SSH.`,
+`Primeras consultas en el editor`,`-- Ctrl+Enter ejecuta la línea actual
+SELECT VERSION();
+SELECT DATABASE();`,
+[t(`¿Qué ventaja ofrece Workbench para el diseño de la base?`,[`Dibujar el modelo (diagrama EER) de las tablas`,`Editar fotos`,`Enviar correos`],0,`Permite diseñar visualmente y generar el SQL.`),
+p(`Para conectar Workbench a tu MySQL local usas...`,[`host google.com`,`host localhost, puerto 3306`,`puerto 80`],1,`Es el servidor de tu propia computadora en el puerto 3306.`)]),
+D(`4.3 Diseño de base de datos relacional`,
+`Una base de datos relacional organiza la información en <b>tablas</b> (como hojas de Excel). Cada <b>fila</b> es un registro y cada <b>columna</b> es un dato. Ejemplo: una tabla <code>pacientes</code> con nombre y cédula. Las tablas se <b>relacionan</b> entre sí.`,
+`<b>Clave primaria (PK)</b>: identifica de forma única cada fila (el <code>id</code>). <b>Clave foránea (FK)</b>: apunta a la PK de otra tabla (<code>citas.paciente_id</code> → <code>pacientes.id</code>). Relación <b>1:N</b>: un paciente tiene muchas citas. Tipos comunes: INT, VARCHAR, DATE, DECIMAL.`,
+`<b>Normalización</b> (1FN, 2FN, 3FN) para no repetir datos. Restricciones <code>UNIQUE</code>, <code>NOT NULL</code>, <code>ON DELETE CASCADE</code>, relaciones N:M con tabla intermedia, índices y motor <b>InnoDB</b> (claves foráneas y transacciones).`,
+`Dos tablas relacionadas`,`CREATE TABLE pacientes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(80) NOT NULL,
+  cedula VARCHAR(20) UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE citas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  paciente_id INT NOT NULL,
+  fecha DATETIME NOT NULL,
+  FOREIGN KEY (paciente_id) REFERENCES pacientes(id)
+) ENGINE=InnoDB;`,
+[t(`¿Qué identifica de forma única cada fila de una tabla?`,[`Clave primaria`,`Clave foránea`,`Un comentario`],0,`La PK no se repite ni es nula.`),
+p(`En citas.paciente_id, ¿qué tipo de clave es?`,[`Primaria`,`Foránea`,`Ninguna`],1,`Apunta a la clave primaria de la tabla pacientes.`)]),
+D(`4.4 / 4.4.1 Conexión a MySQL, base de datos y excepciones`,
+`Para que PHP use la base necesita <b>conectarse</b>: servidor, nombre de la base, usuario y contraseña. Usaremos <b>PDO</b>, la herramienta de PHP para hablar con MySQL. Una <b>excepción</b> es un aviso de error que puedes capturar para que la página no se rompa.`,
+`Se crea un objeto <code>new PDO(...)</code>. Con <code>PDO::ERRMODE_EXCEPTION</code> los errores lanzan excepciones, que atrapas con <code>try { } catch (PDOException $e) { }</code>. Al usuario muéstrale un mensaje amable, no el error técnico.`,
+`Centraliza la conexión en <code>config/db.php</code> con credenciales en variables de entorno. Registra el error con <code>error_log()</code>, define <code>FETCH_ASSOC</code> por defecto y desactiva <code>ATTR_EMULATE_PREPARES</code>.`,
+`Conexión con PDO y try/catch`,`<?php
+try {
+  $pdo = new PDO('mysql:host=localhost;dbname=clinica;charset=utf8mb4', 'app', 'ClaveSegura#1', [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+  ]);
+} catch (PDOException $e) {
+  error_log($e->getMessage());
+  die("No se pudo conectar. Intente más tarde.");
+}`,
+[t(`¿Qué bloque captura los errores de la conexión?`,[`for`,`try / catch`,`if / else`],1,`catch recibe la excepción lanzada dentro del try.`),
+p(`¿Por qué no mostrar $e-&gt;getMessage() al usuario?`,[`Es muy largo`,`No funciona`,`Puede revelar datos internos (servidor, usuario)`],2,`Se registra en un log y al usuario se le da un mensaje genérico.`)]),
+D(`4.4.2 Seleccionar datos`,
+`<b>Seleccionar</b> es leer información guardada. En SQL se usa <code>SELECT</code>: "dame los nombres de la tabla pacientes". PHP recibe las filas como arrays.`,
+`<code>SELECT col FROM tabla WHERE condición ORDER BY col LIMIT n</code>. Con PDO: <code>query()</code> para consultas simples, <code>fetch()</code> (una fila) y <code>fetchAll()</code> (todas). Recorre el resultado con <code>foreach</code> y escapa con <code>htmlspecialchars()</code> al imprimir.`,
+`Si hay datos del usuario, usa consultas preparadas. Aprende <code>JOIN</code> para unir tablas, <code>COUNT()</code>, <code>GROUP BY</code> y paginación con <code>LIMIT/OFFSET</code>. Pide solo las columnas necesarias (evita <code>SELECT *</code>).`,
+`Listar pacientes`,`<?php
+$st = $pdo->query("SELECT id, nombre FROM pacientes ORDER BY nombre");
+foreach ($st->fetchAll() as $fila) {
+  echo htmlspecialchars($fila['nombre']) . "<br>";
+}`,
+[t(`¿Qué sentencia SQL lee datos?`,[`INSERT`,`SELECT`,`DROP`],1,`SELECT consulta; no modifica nada.`),
+p(`¿Qué método de PDO devuelve todas las filas del resultado?`,[`fetchAll()`,`fetch()`,`exec()`],0,`fetch() solo trae una fila a la vez.`)]),
+D(`4.4.3 Insertar datos`,
+`<b>Insertar</b> es guardar un registro nuevo. En SQL: <code>INSERT INTO tabla (campos) VALUES (valores)</code>. Es lo que ocurre cuando te registras en una página.`,
+`Con PDO se usa <code>prepare()</code> con marcadores (<code>?</code> o <code>:nombre</code>) y luego <code>execute()</code> con los valores. <code>lastInsertId()</code> devuelve el id recién creado. Valida los datos antes de insertar (tema 3.12).`,
+`Para guardar en varias tablas a la vez usa transacciones: <code>beginTransaction()</code>, <code>commit()</code> y <code>rollBack()</code>. Captura el error de duplicados (código 23000) y aplica el patrón Post/Redirect/Get.`,
+`Insertar con consulta preparada`,`<?php
+$sql = "INSERT INTO pacientes (nombre, cedula) VALUES (:n, :c)";
+$st = $pdo->prepare($sql);
+$st->execute([':n' => $_POST['nombre'], ':c' => $_POST['cedula']]);
+echo "Creado con id " . $pdo->lastInsertId();`,
+[t(`¿Qué sentencia agrega un registro nuevo?`,[`SELECT`,`UPDATE`,`INSERT`],2,`INSERT INTO ... VALUES ...`),
+p(`¿Qué devuelve lastInsertId()?`,[`El id del registro recién creado`,`El total de filas`,`La contraseña`],0,`Es útil para relacionar el registro con otros.`)]),
+D(`4.4.4 Actualizar datos`,
+`<b>Actualizar</b> es cambiar datos ya guardados, como corregir tu teléfono. SQL: <code>UPDATE tabla SET campo = valor WHERE condición</code>.`,
+`¡Nunca olvides el <code>WHERE</code>! Sin él cambias <b>todas</b> las filas. Con PDO: <code>prepare()</code> y <code>execute()</code>. <code>rowCount()</code> indica cuántas filas cambiaron. La fila se identifica por su clave primaria (<code>id</code>).`,
+`Verifica que el registro pertenezca al usuario (permisos), usa transacciones para cambios relacionados y control de concurrencia con una columna <code>updated_at</code> o de versión.`,
+`Actualizar un teléfono`,`<?php
+$st = $pdo->prepare("UPDATE pacientes SET telefono = ? WHERE id = ?");
+$st->execute([$_POST['telefono'], $_POST['id']]);
+echo $st->rowCount() . " fila(s) actualizada(s)";`,
+[t(`¿Qué pasa si un UPDATE no lleva WHERE?`,[`Se modifican todas las filas`,`No pasa nada`,`Se borra la tabla`],0,`Siempre filtra por la clave primaria.`),
+p(`¿Qué indica rowCount() después de un UPDATE?`,[`El nombre de la tabla`,`Cuántas filas se afectaron`,`El puerto`],1,`Si devuelve 0, ninguna fila cambió.`)]),
+D(`4.4.5 Borrar datos`,
+`<b>Borrar</b> elimina registros. SQL: <code>DELETE FROM tabla WHERE condición</code>. Es como arrancar una hoja de un cuaderno: no hay "deshacer".`,
+`Igual que en UPDATE, sin <code>WHERE</code> borras todo. Con PDO usa <code>prepare()</code> y <code>execute([$id])</code>. Si el registro tiene otros ligados por clave foránea (las citas de un paciente), MySQL no lo dejará borrar salvo que definas <code>ON DELETE CASCADE</code>. Borra con POST, nunca con GET.`,
+`Prefiere el <b>borrado lógico</b>: una columna <code>activo</code> o <code>deleted_at</code> y un UPDATE en vez de DELETE; así hay auditoría y recuperación. Pide confirmación en la interfaz y valida permisos y token CSRF.`,
+`Borrado físico y lógico`,`<?php
+$st = $pdo->prepare("DELETE FROM pacientes WHERE id = ?");
+$st->execute([(int) $_POST['id']]);
+
+// Borrado lógico (recomendado)
+$pdo->prepare("UPDATE pacientes SET activo = 0 WHERE id = ?")->execute([$id]);`,
+[t(`¿Qué sentencia elimina registros?`,[`REMOVE`,`CLEAR`,`DELETE`],2,`DELETE FROM tabla WHERE ...`),
+p(`¿Por qué conviene el borrado lógico?`,[`Es más lento`,`Permite recuperar y auditar los datos`,`Libera más espacio`],1,`El registro sigue en la base, solo queda marcado como inactivo.`)]),
+D(`4.5 Seguridad contra la inyección SQL`,
+`La <b>inyección SQL</b> ocurre cuando un atacante escribe código SQL en un campo de tu formulario y tu sistema lo ejecuta. Ejemplo: en el campo usuario escribe <code>' OR '1'='1</code> y entra sin contraseña.`,
+`Pasa cuando <b>concatenas</b> los datos del usuario dentro del SQL: <code>"... WHERE user='$u'"</code>. La solución son las <b>consultas preparadas</b>: el SQL y los datos viajan por separado y MySQL trata el dato solo como texto, nunca como código.`,
+`Defensa en profundidad: consultas preparadas, validación con listas blancas (para nombres de columnas u orden), usuario de BD con privilegios mínimos, mensajes de error genéricos y contraseñas con <code>password_hash</code>.`,
+`Vulnerable vs. seguro`,`<?php
+// VULNERABLE: concatena el dato del usuario
+// $pdo->query("SELECT * FROM usuarios WHERE correo = '$correo'");
+
+// SEGURO: consulta preparada
+$st = $pdo->prepare("SELECT id FROM usuarios WHERE correo = ?");
+$st->execute([$correo]);`,
+[t(`¿Cuál es la mejor defensa contra la inyección SQL?`,[`Ocultar el formulario`,`Consultas preparadas`,`Cambiar el color de la página`],1,`Separan el SQL de los datos.`),
+p(`¿Cuál de estas formas es vulnerable?`,[`prepare("... WHERE id = ?")`,`execute([$id])`,`query("... WHERE id = $id")`],2,`El dato se pega directamente dentro del SQL.`)]),
+D(`4.6 Procedimientos almacenados`,
+`Un <b>procedimiento almacenado</b> es una "receta" de SQL guardada dentro de MySQL con un nombre. En lugar de enviar la consulta completa, PHP solo dice: "ejecuta esta receta".`,
+`Se crea con <code>CREATE PROCEDURE nombre(parámetros) BEGIN ... END</code> y se usa con <code>CALL nombre(valores)</code>. En la consola se cambia el delimitador (<code>DELIMITER //</code>). Desde PHP: <code>$pdo-&gt;prepare("CALL ...")</code>. Ventajas: reutilización, menos tráfico y más seguridad.`,
+`Parámetros <code>IN</code>, <code>OUT</code> e <code>INOUT</code>. Con el permiso <code>EXECUTE</code>, el usuario de la app solo llama procedimientos sin tocar las tablas. Desventajas: la lógica queda fuera de PHP y es más difícil de versionar. Usa <code>closeCursor()</code> tras el CALL.`,
+`Crear y llamar un procedimiento`,`-- En MySQL
+DELIMITER //
+CREATE PROCEDURE buscar_paciente(IN p_cedula VARCHAR(20))
+BEGIN
+  SELECT id, nombre FROM pacientes WHERE cedula = p_cedula;
+END //
+DELIMITER ;
+
+<?php // En PHP
+$st = $pdo->prepare("CALL buscar_paciente(?)");
+$st->execute([$_POST['cedula']]);
+$fila = $st->fetch();
+$st->closeCursor();`,
+[t(`¿Qué sentencia ejecuta un procedimiento almacenado?`,[`RUN`,`CALL`,`OPEN`],1,`CALL nombre(parámetros)`),
+p(`¿Cuál es una ventaja de los procedimientos almacenados?`,[`Reutilizar SQL y limitar el acceso directo a las tablas`,`Hacen la base más pequeña`,`Reemplazan a PHP`],0,`Centralizan la lógica y reducen la superficie de ataque.`)]),
+D(`4.7 Integración de HTML, CSS, PHP y MySQL`,
+`Una aplicación web junta todo: <b>HTML y CSS</b> (lo que se ve), <b>PHP</b> (lo que piensa) y <b>MySQL</b> (lo que guarda). Flujo: el usuario llena un formulario → PHP valida → MySQL guarda → PHP muestra el resultado en HTML.`,
+`Estructura típica: <code>config/db.php</code> (conexión), <code>index.php</code> (lista con SELECT), <code>crear.php</code> (formulario + INSERT), <code>editar.php</code> (UPDATE) y <code>borrar.php</code> (DELETE). Eso es un <b>CRUD</b>. El CSS se enlaza con <code>&lt;link&gt;</code> y los datos se muestran en una tabla HTML.`,
+`Separa lógica y vista (plantillas), usa un solo punto de entrada, sesiones para el login, token CSRF, <code>htmlspecialchars</code> al imprimir, transacciones y un manejo central de errores. Para crecer: patrón MVC o un framework como Laravel.`,
+`Lista de pacientes en una tabla`,`<?php require __DIR__ . '/config/db.php';
+$filas = $pdo->query("SELECT id, nombre FROM pacientes")->fetchAll(); ?>
+<link rel="stylesheet" href="css/estilo.css">
+<table>
+  <?php foreach ($filas as $f): ?>
+    <tr><td><?= htmlspecialchars($f['nombre']) ?></td></tr>
+  <?php endforeach; ?>
+</table>`,
+[t(`¿Qué significa CRUD?`,[`Crear, Leer, Actualizar y Borrar`,`Copiar, Renombrar, Unir y Dividir`,`Cargar y Descargar`],0,`Son las cuatro operaciones básicas sobre los datos.`),
+p(`Para mostrar un dato de la base en la página sin riesgo de XSS usas...`,[`die()`,`define()`,`htmlspecialchars()`],2,`Convierte caracteres especiales en texto inofensivo.`)])
+];
+const F=[
+t(`¿Qué herramienta web sirve para administrar MySQL desde el navegador?`,[`phpMyAdmin`,`Photoshop`,`Word`],0,`Se abre en localhost/phpmyadmin.`),
+t(`¿Qué relaciona una tabla con otra?`,[`Clave primaria`,`Clave foránea`,`Un comentario`],1,`La FK apunta a la PK de otra tabla.`),
+t(`¿Qué herramienta de PHP se usa para conectarse a MySQL de forma segura?`,[`PNG`,`PDF`,`PDO`],2,`PDO soporta consultas preparadas y excepciones.`),
+t(`¿Qué bloque captura una PDOException?`,[`try / catch`,`for`,`switch`],0,`El error se lanza en try y se atiende en catch.`),
+t(`¿Qué sentencia SQL lee datos?`,[`INSERT`,`UPDATE`,`SELECT`],2,`SELECT consulta sin modificar.`),
+t(`¿Qué ocurre con un UPDATE o DELETE sin WHERE?`,[`Nada`,`Afecta todas las filas de la tabla`,`Da siempre error de sintaxis`],1,`Por eso siempre se filtra por la clave primaria.`),
+t(`¿Cuál es la mejor defensa contra la inyección SQL?`,[`Consultas preparadas`,`Escribir en mayúsculas`,`Agregar más CSS`],0,`Separan el SQL de los datos.`),
+t(`¿Qué sentencia ejecuta un procedimiento almacenado?`,[`SELECT`,`CALL`,`OPEN`],1,`CALL nombre(parámetros).`),
+p(`¿Cuál es la forma segura de insertar datos de un formulario?`,[`Concatenar las variables en el SQL`,`Copiar y pegar la consulta`,`Consulta preparada con marcadores ?`],2,`Los marcadores evitan que el dato se interprete como SQL.`),
+t(`¿Qué significa CRUD?`,[`Crear, Leer, Actualizar y Borrar`,`Un tipo de hoja de estilo`,`Un servidor web`],0,`Las cuatro operaciones básicas sobre los datos.`)];
+const app=document.getElementById('app'),nav=document.getElementById('nav'),pb=document.getElementById('pb');
+const T=['Portada',...S.map(s=>s.n),'Evaluación final'];
+let cur=0,lv={},done={},fin={};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function quiz(qs,id){return qs.map((q,i)=>`<div class="qz" data-id="${id}-${i}" data-a="${q.a}" data-e="${q.e.replace(/"/g,'&quot;')}"><span class="t">${q.t}</span><p>${q.q}</p>${q.o.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}<div class="fb"></div></div>`).join('')}
+function render(){
+ nav.innerHTML=T.map((t,i)=>`<button class="${i==cur?'on':''} ${done[i]?'done':''}" data-i="${i}">${t}</button>`).join('');
+ nav.classList.remove('open');nav.children[cur].scrollIntoView({block:'nearest'});pb.style.width=(cur/(T.length-1)*100)+'%';
+ document.getElementById('pv').disabled=cur==0;
+ document.getElementById('nx').disabled=cur==T.length-1;
+ let h='';
+ if(cur==0){h=`<div class="hero"><span class="pill">Módulo IV · Acceso a base de datos en PHP</span><h1>Unidad I: MySQL</h1><p>Un recorrido de cero a experto: cada tema empieza con ideas simples y termina con lo que hacen los profesionales. Empezamos desde cero, sin suponer nada, y avanzamos hasta la práctica profesional. Después de cada punto, practica con preguntas teóricas y prácticas.</p><div class="duo"><div><p class="cap">Lo que escribes (PHP + SQL)</p><pre>${esc('<?php\n$st = $pdo->query(\n "SELECT nombre FROM pacientes");')}</pre></div><div><p class="cap">Lo que obtienes (datos de MySQL)</p><pre>${esc('Ana Pérez\nLuis Gómez\nMaría Ríos')}</pre></div></div><button class="btn" onclick="go(1)">Comenzar →</button></div>`}
+ else if(cur<T.length-1){const s=S[cur-1],L=lv[cur]||0;
+  h=`<h2>${s.n}</h2><div class="tabs">${['Desde cero','Intermedio','Experto'].map((x,i)=>`<button class="${i==L?'on':''}" data-l="${i}">${i+1}. ${x}</button>`).join('')}</div><div class="lv">${s.lv[L]}</div><div class="ex"><p class="cap">Ejemplo · ${s.code[0]}</p><pre>${esc(s.code[1])}</pre></div><h3>Practica</h3>${quiz(s.qs,'s'+cur)}`}
+ else{h=`<h2>Evaluación final</h2><p>10 preguntas para cerrar la unidad.</p><div class="score" id="sc">Aciertos: 0 / 10</div>${quiz(F,'f')}`}
+ app.innerHTML=h;scrollTo(0,0);
+}
+function go(i){cur=Math.max(0,Math.min(T.length-1,i));render()}
+document.getElementById('pv').onclick=()=>go(cur-1);
+document.getElementById('nx').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+app.onclick=e=>{
+ const t=e.target.closest('[data-l]');if(t){lv[cur]=+t.dataset.l;const y=scrollY;render();scrollTo(0,y);return}
+ const o=e.target.closest('.op');if(!o)return;
+ const q=o.closest('.qz'),a=+q.dataset.a,j=+o.dataset.j,ok=j==a;
+ q.querySelectorAll('.op').forEach((b,k)=>{b.disabled=true;if(k==a)b.classList.add('ok');else if(k==j)b.classList.add('ko')});
+ const fb=q.querySelector('.fb');fb.style.display='block';fb.textContent=(ok?'¡Correcto! ':'Casi. ')+q.dataset.e;
+ if(cur==T.length-1){fin[q.dataset.id]=ok;const n=Object.values(fin).filter(Boolean).length,c=Object.keys(fin).length;
+  document.getElementById('sc').textContent='Aciertos: '+n+' / 10'+(c==10?(n>=9?' · ¡Excelente, dominas el tema!':n>=6?' · Buen trabajo, repasa los puntos fallados.':' · Repasa la unidad y vuelve a intentarlo.'):'')}
+ else{done[cur]=app.querySelectorAll('.op:disabled').length>=S[cur-1].qs.length*3;nav.children[cur].classList.toggle('done',!!done[cur])}
+};
+const th=document.getElementById('th'),R=document.documentElement,isD=()=>(R.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))=='dark',lab=()=>th.textContent=isD()?'☀️ Claro':'🌙 Oscuro';
+th.onclick=()=>{R.dataset.theme=isD()?'light':'dark';lab()};lab();
+document.getElementById('mn').onclick=()=>nav.classList.toggle('open');
+render();
+</script>
+</body>
+</html>

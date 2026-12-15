@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Unidad II: Hoja de Estilo CSS3</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --accent:#38bdf8; --accent2:#a78bfa;
+    --text:#e2e8f0; --muted:#94a3b8; --ok:#4ade80; --bad:#f87171; --card:#152238;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(180deg,#0f172a,#111827);color:var(--text);line-height:1.6;}
+  header{padding:40px 20px;text-align:center;background:linear-gradient(120deg,#1e3a5f,#312e81);border-bottom:4px solid var(--accent);}
+  header h1{margin:0;font-size:2rem;}
+  header p{color:var(--muted);margin-top:8px;}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px;background:#0b1222;position:sticky;top:0;z-index:10;}
+  nav a{color:var(--accent);text-decoration:none;font-size:.85rem;padding:6px 12px;border:1px solid #334155;border-radius:20px;}
+  nav a:hover{background:var(--accent);color:#0b1222;}
+  main{max-width:900px;margin:0 auto;padding:20px;}
+  section{background:var(--panel);margin:30px 0;padding:25px 30px;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.3);border-left:5px solid var(--accent);}
+  section h2{color:var(--accent);margin-top:0;}
+  section h3{color:var(--accent2);}
+  code, pre{background:#0b1222;color:#7dd3fc;padding:2px 6px;border-radius:5px;font-family:Consolas,monospace;}
+  pre{padding:14px;overflow-x:auto;border:1px solid #334155;}
+  .example-live{border:1px dashed #475569;border-radius:8px;padding:14px;background:#0b1222;margin-top:10px;}
+  .quiz{margin-top:20px;background:var(--card);padding:18px;border-radius:10px;border:1px solid #334155;}
+  .quiz p.q{font-weight:bold;color:#fef3c7;}
+  .quiz button{display:block;width:100%;text-align:left;background:#1e293b;color:var(--text);border:1px solid #475569;padding:10px;margin:6px 0;border-radius:8px;cursor:pointer;transition:.2s;}
+  .quiz button:hover{border-color:var(--accent);}
+  .quiz button.correct{background:#14532d;border-color:var(--ok);}
+  .quiz button.incorrect{background:#7f1d1d;border-color:var(--bad);}
+  .feedback{margin-top:10px;font-size:.9rem;padding:8px;border-radius:6px;display:none;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:#14532d33;color:var(--ok);}
+  .feedback.bad{background:#7f1d1d33;color:var(--bad);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;}
+  th,td{border:1px solid #334155;padding:8px 10px;text-align:left;font-size:.9rem;}
+  th{background:#0b1222;color:var(--accent);}
+  .tag{display:inline-block;background:#312e81;color:#c7d2fe;font-size:.75rem;padding:2px 8px;border-radius:12px;margin-right:6px;}
+  footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem;}
+  .progress{position:sticky;top:0;height:4px;background:#1e293b;}
+  .progress-bar{height:100%;background:var(--accent);width:0%;transition:width .2s;}
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<header>
+  <h1>Unidad II — Hoja de Estilo CSS3</h1>
+  <p>Desarrollo Web 1 · Módulo II: Diseño Web con HTML5 y CSS3</p>
+</header>
+
+<nav>
+  <a href="#s25">2.5 Sintaxis</a>
+  <a href="#s26">2.6 Selectores</a>
+  <a href="#s261">2.6.1 ID</a>
+  <a href="#s262">2.6.2 Clase</a>
+  <a href="#s263">2.6.3 Universal</a>
+  <a href="#s264">2.6.4 Agrupación</a>
+  <a href="#s27">2.7 Atributos</a>
+  <a href="#s28">2.8 Integración</a>
+</nav>
+
+<main>
+
+<section id="s25">
+  <h2>2.5. Sintaxis de CSS</h2>
+  <p>CSS (Cascading Style Sheets) permite darle apariencia visual a los documentos HTML. Una <strong>regla CSS</strong> se compone de un <em>selector</em> y un <em>bloque de declaraciones</em>:</p>
+  <pre>selector {
+  propiedad: valor;
+  propiedad: valor;
+}</pre>
+  <p>Cada declaración termina con punto y coma <code>;</code> y el bloque va entre llaves <code>{ }</code>. Por ejemplo:</p>
+  <pre>p {
+  color: navy;
+  font-size: 16px;
+}</pre>
+  <div class="example-live">
+    <p style="color:#38bdf8;font-size:18px;">Este párrafo simula el resultado: color azul y tamaño 18px.</p>
+  </div>
+  <p><span class="tag">Selector</span> indica a qué elemento(s) se aplica el estilo. <span class="tag">Propiedad</span> es la característica a modificar. <span class="tag">Valor</span> es cómo se modifica.</p>
+
+  <div class="quiz" data-quiz>
+    <p class="q">¿Qué símbolo se usa para separar la propiedad de su valor en una declaración CSS?</p>
+    <button data-correct="false">Punto y coma ( ; )</button>
+    <button data-correct="true">Dos puntos ( : )</button>
+    <button data-correct="false">Coma ( , )</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<section id="s26">
+  <h2>2.6. Selectores CSS</h2>
+  <p>Los selectores determinan qué elementos HTML serán afectados por una regla de estilo. Existen muchos tipos; en esta unidad veremos los más usados: <strong>id</strong>, <strong>clase</strong>, <strong>universal</strong> y de <strong>agrupación</strong>.</p>
+  <table>
+    <tr><th>Tipo</th><th>Sintaxis</th><th>Aplica a</th></tr>
+    <tr><td>Elemento</td><td><code>p</code></td><td>Todas las etiquetas &lt;p&gt;</td></tr>
+    <tr><td>ID</td><td><code>#miId</code></td><td>Un único elemento con ese id</td></tr>
+    <tr><td>Clase</td><td><code>.miClase</code></td><td>Todos los elementos con esa clase</td></tr>
+    <tr><td>Universal</td><td><code>*</code></td><td>Todos los elementos del documento</td></tr>
+    <tr><td>Agrupación</td><td><code>h1, h2, p</code></td><td>Todos los elementos listados</td></tr>
+  </table>
+
+  <div class="quiz" data-quiz>
+    <p class="q">¿Cuál selector aplicaría el estilo a TODAS las etiquetas &lt;p&gt; de la página?</p>
+    <button data-correct="false">#p</button>
+    <button data-correct="true">p</button>
+    <button data-correct="false">.p</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<section id="s261">
+  <h3>2.6.1. Selector de ID</h3>
+  <p>Se usa el símbolo <code>#</code> seguido del valor del atributo <code>id</code>. Un <code>id</code> debe ser <strong>único</strong> dentro del documento HTML.</p>
+  <pre>&lt;h1 id="titulo-principal"&gt;Bienvenido&lt;/h1&gt;
+
+#titulo-principal {
+  color: darkred;
+  text-transform: uppercase;
+}</pre>
+  <div class="example-live">
+    <h4 id="demo-id" style="color:#f87171;text-transform:uppercase;margin:0;">Bienvenido</h4>
+  </div>
+
+  <div class="quiz" data-quiz>
+    <p class="q">¿Cuántas veces se puede repetir el mismo id en un documento HTML?</p>
+    <button data-correct="false">Tantas veces como sea necesario</button>
+    <button data-correct="true">Solo una vez (debe ser único)</button>
+    <button data-correct="false">Máximo dos veces</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<section id="s262">
+  <h3>2.6.2. Selector de clase</h3>
+  <p>Se usa el símbolo <code>.</code> seguido del nombre de la clase. A diferencia del id, <strong>una clase puede aplicarse a varios elementos</strong>, y un mismo elemento puede tener varias clases.</p>
+  <pre>&lt;p class="aviso"&gt;Cuidado&lt;/p&gt;
+&lt;p class="aviso"&gt;Revisa tus datos&lt;/p&gt;
+
+.aviso {
+  background-color: yellow;
+  padding: 8px;
+}</pre>
+  <div class="example-live">
+    <p style="background:#facc15;color:#111;padding:8px;border-radius:4px;margin:4px 0;">Cuidado</p>
+    <p style="background:#facc15;color:#111;padding:8px;border-radius:4px;margin:4px 0;">Revisa tus datos</p>
+  </div>
+
+  <div class="quiz" data-quiz>
+    <p class="q">¿Un mismo elemento HTML puede tener más de una clase asignada?</p>
+    <button data-correct="true">Sí, separadas por espacios</button>
+    <button data-correct="false">No, solo una clase por elemento</button>
+    <button data-correct="false">Solo si se usa id también</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<section id="s263">
+  <h3>2.6.3. Selector universal</h3>
+  <p>Se representa con el asterisco <code>*</code> y selecciona <strong>todos los elementos</strong> del documento. Se usa frecuentemente para "resetear" estilos por defecto del navegador.</p>
+  <pre>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}</pre>
+  <p><em>Nota pedagógica:</em> úsese con cuidado, ya que afecta a todo el árbol DOM y puede tener impacto en el rendimiento si se abusa de él con reglas complejas.</p>
+
+  <div class="quiz" data-quiz>
+    <p class="q">¿Para qué se usa comúnmente el selector universal <code>*</code>?</p>
+    <button data-correct="true">Para resetear márgenes y rellenos por defecto</button>
+    <button data-correct="false">Para seleccionar solo los elementos con clase</button>
+    <button data-correct="false">Para aplicar estilos solo a un id</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<section id="s264">
+  <h3>2.6.4. Selector de agrupación</h3>
+  <p>Permite aplicar la misma regla a varios selectores distintos, separándolos con coma <code>,</code>. Evita repetir código.</p>
+  <pre>h1, h2, h3 {
+  font-family: Arial, sans-serif;
+  color: #333;
+}</pre>
+  <p>Equivalente sin agrupación (más largo e ineficiente):</p>
+  <pre>h1 { font-family: Arial, sans-serif; color: #333; }
+h2 { font-family: Arial, sans-serif; color: #333; }
+h3 { font-family: Arial, sans-serif; color: #333; }</pre>
+
+  <div class="quiz" data-quiz>
+    <p class="q">¿Qué carácter se usa para separar selectores en un selector de agrupación?</p>
+    <button data-correct="false">Punto ( . )</button>
+    <button data-correct="true">Coma ( , )</button>
+    <button data-correct="false">Signo de más ( + )</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<section id="s27">
+  <h2>2.7. Atributos</h2>
+  <p>CSS también permite seleccionar elementos según sus <strong>atributos HTML</strong>, usando corchetes <code>[ ]</code>. Esto es muy útil, por ejemplo, para dar estilo a campos de formulario según su tipo.</p>
+  <pre>input[type="text"] {
+  border: 1px solid gray;
+}
+
+input[type="submit"] {
+  background-color: green;
+  color: white;
+}
+
+a[target="_blank"] {
+  color: orange;
+}</pre>
+  <table>
+    <tr><th>Sintaxis</th><th>Significado</th></tr>
+    <tr><td><code>[attr]</code></td><td>Elementos que tienen el atributo, sin importar su valor</td></tr>
+    <tr><td><code>[attr="valor"]</code></td><td>Elementos cuyo atributo es exactamente ese valor</td></tr>
+    <tr><td><code>[attr^="valor"]</code></td><td>El valor del atributo empieza con ese texto</td></tr>
+    <tr><td><code>[attr$="valor"]</code></td><td>El valor del atributo termina con ese texto</td></tr>
+  </table>
+
+  <div class="quiz" data-quiz>
+    <p class="q">¿Cuál selector de atributo aplicaría estilo solo a los inputs de tipo "submit"?</p>
+    <button data-correct="false">input.submit</button>
+    <button data-correct="false">input#submit</button>
+    <button data-correct="true">input[type="submit"]</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<section id="s28">
+  <h2>2.8. Integración de CSS con HTML</h2>
+  <p>Existen tres formas de incorporar CSS en un documento HTML:</p>
+  <h3>1. En línea (inline)</h3>
+  <pre>&lt;p style="color:red;"&gt;Texto en rojo&lt;/p&gt;</pre>
+  <h3>2. Interna (embebida)</h3>
+  <pre>&lt;head&gt;
+  &lt;style&gt;
+    p { color: red; }
+  &lt;/style&gt;
+&lt;/head&gt;</pre>
+  <h3>3. Externa (recomendada)</h3>
+  <pre>&lt;head&gt;
+  &lt;link rel="stylesheet" href="estilos.css"&gt;
+&lt;/head&gt;</pre>
+  <table>
+    <tr><th>Método</th><th>Ventaja</th><th>Desventaja</th></tr>
+    <tr><td>Inline</td><td>Rápido para pruebas puntuales</td><td>No reutilizable, difícil de mantener</td></tr>
+    <tr><td>Interna</td><td>Todo en un solo archivo</td><td>No se comparte entre páginas</td></tr>
+    <tr><td>Externa</td><td>Reutilizable, separación de responsabilidades</td><td>Requiere una petición HTTP adicional</td></tr>
+  </table>
+
+  <div class="quiz" data-quiz>
+    <p class="q">¿Cuál es la forma recomendada de integrar CSS en proyectos reales de varias páginas?</p>
+    <button data-correct="false">Estilos en línea (inline)</button>
+    <button data-correct="false">Estilos internos con &lt;style&gt;</button>
+    <button data-correct="true">Hoja de estilo externa con &lt;link&gt;</button>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>Unidad II — Hoja de Estilo CSS3 · Desarrollo Web 1</footer>
+
+<script>
+document.querySelectorAll('.quiz').forEach(quiz=>{
+  const buttons = quiz.querySelectorAll('button');
+  const fb = quiz.querySelector('.feedback');
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled) return;
+      buttons.forEach(b=>b.disabled=true);
+      const correct = btn.dataset.correct === 'true';
+      btn.classList.add(correct?'correct':'incorrect');
+      if(!correct){
+        buttons.forEach(b=>{ if(b.dataset.correct==='true') b.classList.add('correct'); });
+      }
+      fb.textContent = correct ? '✅ ¡Correcto!' : '❌ Incorrecto. La respuesta correcta está resaltada en verde.';
+      fb.className = 'feedback show ' + (correct?'ok':'bad');
+      updateProgress();
+    });
+  });
+});
+function updateProgress(){
+  const total = document.querySelectorAll('.quiz').length;
+  const answered = document.querySelectorAll('.quiz button:disabled').length / (document.querySelectorAll('.quiz button').length/total);
+  const done = document.querySelectorAll('.quiz').length ? [...document.querySelectorAll('.quiz')].filter(q=>q.querySelector('button:disabled')).length : 0;
+  document.getElementById('progressBar').style.width = (done/total*100)+'%';
+}
+</script>
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Portafolio estudiantil final — Desarrollo Web
 
-**Estudiante:** Alejandro Sáenz  
+**Estudiante:** Alejandro Jesús Sáenz Rivier  
 **Universidad:** Universidad Tecnológica de Panamá  
 **Facultad:** Facultad de Ingeniería de Sistemas Computacionales  
 **Año:** 2026

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Módulo III · Unidad II: PHP</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#16263d;--mut:#586b82;--line:#d5dfeb;--ac:#0b7f86;--acs:#d9f1f2;--ph:#5b4fd6;--ok:#13804a;--oks:#dff5e8;--ko:#b3261e;--kos:#fbe4e2;--code:#15202f;--codet:#d8e6f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1826;--card:#172336;--ink:#e6eef8;--mut:#9db0c6;--line:#2a3b53;--ac:#4fd1d6;--acs:#17363c;--ph:#9a90ff;--ok:#5fd596;--oks:#143827;--ko:#ff8a80;--kos:#3e1f1f;--code:#0b121d}}
+:root[data-theme="dark"]{--bg:#0f1826;--card:#172336;--ink:#e6eef8;--mut:#9db0c6;--line:#2a3b53;--ac:#4fd1d6;--acs:#17363c;--ph:#9a90ff;--ok:#5fd596;--oks:#143827;--ko:#ff8a80;--kos:#3e1f1f;--code:#0b121d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .6em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav button.done::after{content:" ✓"}
+main{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.hero{padding:26px 0}.hero h1{font-size:clamp(30px,6vw,52px);font-weight:800}
+.pill{display:inline-block;background:var(--acs);color:var(--ac);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+@media(max-width:640px){.duo{grid-template-columns:1fr}}
+pre{background:var(--code);color:var(--codet);border-radius:10px;padding:14px 16px;margin:0;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.cap{font-size:13px;color:var(--mut);margin:0 0 6px;font-weight:600}
+.tabs{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:7px 14px;font:600 15px Sora,system-ui,sans-serif;cursor:pointer}
+.tabs button.on{border-color:var(--ph);background:var(--ph);color:#fff}
+.lv{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ph);border-radius:12px;padding:16px 18px;max-width:72ch}
+.lv p{margin:0 0 .7em}.lv p:last-child{margin:0}
+.ex{margin:22px 0}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.qz .t{font-size:13px;font-weight:700;color:var(--ph)}
+.qz p{margin:4px 0 10px;font-weight:600}
+.op{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.op:hover:not(:disabled){border-color:var(--ac)}
+.op.ok{border-color:var(--ok);background:var(--oks)}.op.ko{border-color:var(--ko);background:var(--kos)}
+.op:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:8px;font-size:15px;color:var(--mut);display:none}
+.score{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);background:var(--acs);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;margin-bottom:12px;z-index:2}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.btn{border:0;border-radius:10px;padding:10px 20px;font:700 16px Sora,system-ui,sans-serif;cursor:pointer;background:var(--ac);color:#fff}
+.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+@media(max-width:480px){.foot .btn{padding:10px 12px;font-size:14px}}
+button:focus-visible{outline:3px solid var(--ph);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* menú vertical */
+body{padding-left:270px}
+header{position:static;border:0;background:none}
+.bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:9;height:4px}
+nav{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));left:0;bottom:0;width:270px;flex-direction:column;align-items:stretch;gap:3px;overflow-y:auto;overflow-x:hidden;padding:14px 10px 90px;background:var(--card);border-right:1px solid var(--line);z-index:6;transition:transform .25s}
+nav button{text-align:left;border:0;border-radius:10px;background:transparent;padding:9px 12px;font-size:15px;white-space:normal;line-height:1.35}
+nav button:hover{background:var(--acs)}
+nav button.on{background:var(--ac);color:#fff}
+.foot{left:270px}
+.score{top:12px}
+#mn{display:none;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:8;padding:7px 14px;font-size:14px;background:var(--card)}
+@media(max-width:860px){body{padding-left:0}.foot{left:0}main{padding-top:56px}#mn{display:block}nav{transform:translateX(-100%);box-shadow:none;width:min(300px,85vw)}nav.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}}
+</style>
+</head>
+<body>
+<header><div class="bar"><i id="pb"></i></div><nav id="nav"></nav></header>
+<button class="btn g" id="mn">☰ Menú</button>
+<main id="app"></main>
+<div class="foot"><button class="btn g" id="pv">← Anterior</button><button class="btn g" id="th" aria-label="Cambiar tema"></button><button class="btn" id="nx">Siguiente →</button></div>
+<script>
+const Q=(t,q,o,a,e)=>({t,q,o,a,e});
+const t=(q,o,a,e)=>Q('Teoría',q,o,a,e),p=(q,o,a,e)=>Q('Práctica',q,o,a,e);
+const D=(n,a,b,c,ct,cs,qs)=>({n,lv:[a,b,c].map(x=>'<p>'+x+'</p>'),code:[ct,cs],qs});
+const S=[
+D(`3.5 Introducción a PHP`,
+`PHP es un lenguaje de programación que se ejecuta en el <b>servidor</b> y crea páginas web. Sus archivos terminan en <code>.php</code> y el código va dentro de <code>&lt;?php ... ?&gt;</code>.`,
+`Puedes mezclar PHP con HTML. Cada instrucción termina en <code>;</code>, <code>echo</code> muestra texto y los comentarios se escriben con <code>//</code> o <code>/* */</code>.`,
+`PHP es interpretado y de tipado dinámico; PHP 8 añade tipos, <code>match</code>, atributos y JIT. Se ejecuta en cada petición (Apache/Nginx + PHP-FPM) y no conserva estado entre ellas.`,
+`Tu primer programa`,`<?php
+echo "¡Hola, mundo!"; // muestra texto en la página
+?>`,
+[t(`¿Dónde se ejecuta PHP?`,[`En el navegador`,`En el servidor`,`En la impresora`],1,`El navegador solo recibe el resultado en HTML.`),
+p(`¿Qué instrucción muestra texto en pantalla?`,[`echo`,`show()`,`print_screen`],0,`echo envía texto a la página.`)]),
+D(`3.6 Instalación de servidor, PHP y BD`,
+`Para programar necesitas un "mini servidor" en tu computadora. <b>XAMPP</b> instala todo junto: <b>Apache</b> (servidor web), <b>PHP</b> y <b>MySQL</b> (base de datos).`,
+`Instala XAMPP, inicia Apache y MySQL desde su panel y guarda tus archivos en la carpeta <code>htdocs</code>. Abre <code>http://localhost/tu-archivo.php</code>. <b>phpMyAdmin</b> (<code>localhost/phpmyadmin</code>) administra la base de datos desde el navegador. Alternativas: Laragon, WAMP, MAMP.`,
+`PHP trae su propio servidor de pruebas (<code>php -S</code>). Con Docker (php-apache + mysql) replicas el ambiente de producción. Usa Composer para librerías y activa <code>display_errors</code> solo en desarrollo.`,
+`Probar desde la terminal`,`php -v                  # ver la versión de PHP
+php -S localhost:8000   # servidor de pruebas
+# abre http://localhost:8000/hola.php`,
+[t(`¿Qué componentes instala un paquete como XAMPP?`,[`Apache, PHP y MySQL`,`Word, Excel y Paint`,`Solo un navegador`],0,`Servidor web + lenguaje + base de datos.`),
+p(`Guardaste hola.php en htdocs. ¿Cómo lo abres?`,[`Doble clic al archivo`,`http://localhost/hola.php`,`http://hola.php.com`],1,`Debe pasar por el servidor (localhost) para que PHP se ejecute.`)]),
+D(`3.7 Variables, constantes y tipos`,
+`Una <b>variable</b> es una cajita con nombre que guarda un dato; en PHP empieza con <code>$</code>: <code>$edad = 20;</code>. Una <b>constante</b> no cambia nunca: <code>define("IVA", 0.07);</code>`,
+`Tipos: <b>int</b> (enteros), <b>float</b> (decimales), <b>string</b> (texto), <b>bool</b> (true/false) y <b>array</b> (lista). PHP detecta el tipo solo. Con <code>.</code> unes textos y <code>var_dump($x)</code> muestra tipo y valor. Mayúsculas y minúsculas importan en los nombres.`,
+`Tipado dinámico: <code>"5" + 3</code> da 8. Usa <code>declare(strict_types=1)</code>, <code>===</code> para comparar valor y tipo, <code>null</code> y el operador <code>??</code> para valores ausentes.`,
+`Variables y constantes`,`<?php
+define("IVA", 0.07);
+$nombre = "Ana";   // string
+$precio = 25.5;    // float
+$total = $precio * (1 + IVA);
+echo "$nombre pagará $total";`,
+[t(`¿Con qué símbolo empieza una variable en PHP?`,[`@`,`$`,`#`],1,`Todas las variables llevan $ al inicio.`),
+p(`¿Qué tipo de dato es $x = 3.14; ?`,[`int`,`float`,`string`],1,`Tiene decimales, por eso es float.`)]),
+D(`3.8 Estructuras de control`,
+`Permiten que el programa <b>decida</b>. Como en la vida: "si llueve, llevo paraguas; si no, no". En PHP se usa <code>if</code> y <code>else</code>.`,
+`Compara con <code>==, !=, &gt;, &lt;</code> y combina con <code>&amp;&amp;</code> (y) y <code>||</code> (o). Usa <code>elseif</code> para varias opciones y <code>switch</code> cuando comparas una variable con muchos valores.`,
+`<code>match</code> (PHP 8) es una expresión estricta sin <code>break</code>. El ternario <code>?:</code> y <code>??</code> acortan código. Evita anidar muchos <code>if</code>: prefiere retornos tempranos.`,
+`Decidir según la nota`,`<?php
+$nota = 85;
+if ($nota >= 91) { echo "Sobresaliente"; }
+elseif ($nota >= 71) { echo "Aprobado"; }
+else { echo "Reprobado"; }`,
+[t(`¿Qué estructura elige entre muchos valores de una sola variable?`,[`switch`,`echo`,`define`],0,`switch compara una variable con varios casos.`),
+p(`Con $nota = 85 en el ejemplo, ¿qué se muestra?`,[`Sobresaliente`,`Aprobado`,`Reprobado`],1,`85 no llega a 91, pero sí es mayor o igual a 71.`)]),
+D(`3.9 Estructuras de repetición`,
+`Un <b>bucle</b> repite una acción sin copiar y pegar. Como decir "da 10 vueltas a la cancha".`,
+`<code>for</code> (sabes cuántas veces), <code>while</code> (mientras se cumpla una condición), <code>do...while</code> (al menos una vez) y <code>foreach</code> (recorre una lista). <code>break</code> sale del bucle y <code>continue</code> salta a la siguiente vuelta.`,
+`Cuidado con los bucles infinitos. <code>foreach ($a as $k =&gt; $v)</code> recorre claves y valores. Con bases de datos evita hacer consultas dentro del bucle (problema N+1).`,
+`Tabla de multiplicar`,`<?php
+for ($i = 1; $i <= 5; $i++) {
+  echo "3 x $i = " . 3 * $i . "<br>";
+}`,
+[t(`¿Qué bucle recorre cada elemento de un array?`,[`for`,`foreach`,`switch`],1,`foreach está hecho para listas.`),
+p(`¿Cuántas veces se repite for ($i=1; $i&lt;=5; $i++)?`,[`4`,`5`,`6`],1,`Va de 1 a 5, ambos incluidos.`)]),
+D(`3.10 Funciones`,
+`Una <b>función</b> es una receta con nombre: la escribes una vez y la usas muchas veces. <code>function saludar() {...}</code> y se llama con <code>saludar();</code>`,
+`Reciben <b>parámetros</b> (ingredientes) y devuelven un resultado con <code>return</code>. Pueden tener valores por defecto. Las variables dentro de una función son <b>locales</b>: no se ven afuera.`,
+`Declara tipos: <code>function sumar(int $a, int $b): int</code>. Existen funciones anónimas, flecha (<code>fn</code>), argumentos nombrados y paso por referencia. Una función debe hacer una sola cosa.`,
+`Calcular el ITBMS`,`<?php
+function calcularIva(float $precio, float $tasa = 0.07): float {
+  return $precio * $tasa;
+}
+echo calcularIva(100); // 7`,
+[t(`¿Qué palabra devuelve un resultado desde una función?`,[`return`,`echo`,`break`],0,`return entrega el valor a quien llamó la función.`),
+p(`¿Qué devuelve calcularIva(200) del ejemplo?`,[`14`,`7`,`200`],0,`200 x 0.07 = 14.`)]),
+D(`3.11 Formularios GET y POST`,
+`Un <b>formulario</b> envía datos del usuario al servidor. <b>GET</b> los manda visibles en la dirección; <b>POST</b> los manda ocultos dentro de la petición.`,
+`PHP los recibe en <code>$_GET</code> y <code>$_POST</code>, arrays cuya clave es el <code>name</code> del campo. GET sirve para buscar o filtrar; POST para registrar o iniciar sesión. Usa <code>isset()</code> para saber si el dato llegó.`,
+`GET se puede guardar en favoritos y en caché; POST no. Usa <code>$_SERVER['REQUEST_METHOD']</code>, el patrón Post/Redirect/Get para evitar reenvíos y <code>filter_input()</code> para leer con validación.`,
+`Formulario + PHP`,`<form method="post" action="saludo.php">
+  <input name="nombre"> <button>Enviar</button>
+</form>
+
+<?php // saludo.php
+if (isset($_POST['nombre'])) {
+  echo "Hola " . htmlspecialchars($_POST['nombre']);
+}`,
+[t(`¿Qué método muestra los datos en la URL?`,[`POST`,`GET`,`FORM`],1,`GET los agrega a la dirección (?campo=valor).`),
+p(`Un input tiene name="edad" y el formulario usa POST. ¿Cómo lo lees?`,[`$_POST["edad"]`,`$_GET["edad"]`,`$edad`],0,`La clave del array es el name del campo.`)]),
+D(`3.12 Seguridad en formularios`,
+`Nunca confíes en lo que escribe el usuario: puede equivocarse o intentar dañar tu sitio. Siempre <b>valida</b> (¿es correcto?) y <b>limpia</b> (¿es seguro?) lo que recibes.`,
+`<code>htmlspecialchars()</code> evita que se inyecte código en tu página (ataque <b>XSS</b>). <code>filter_var($c, FILTER_VALIDATE_EMAIL)</code> valida correos. Revisa campos vacíos con <code>trim()</code> y <code>empty()</code>. Valida en el servidor: la validación del navegador se puede saltar.`,
+`Protege contra <b>CSRF</b> con un token por sesión, contra <b>inyección SQL</b> con consultas preparadas (PDO), limita intentos (fuerza bruta) y valida archivos subidos por tipo y tamaño.`,
+`Validar un correo`,`<?php
+$correo = trim($_POST['correo'] ?? '');
+if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+  die("Correo inválido");
+}
+echo "Hola " . htmlspecialchars($correo);`,
+[t(`¿Qué función evita ataques XSS al mostrar datos del usuario?`,[`htmlspecialchars()`,`strlen()`,`date()`],0,`Convierte caracteres especiales en texto inofensivo.`),
+p(`¿Dónde debe validarse siempre un formulario?`,[`Solo en el navegador`,`En el servidor (PHP)`,`No hace falta`],1,`El cliente se puede manipular; el servidor es la última defensa.`)]),
+D(`3.13 Seguridad en el envío de datos (cifrado)`,
+`Cifrar es convertir un dato en un "código secreto" para que nadie lo lea si lo intercepta. Las contraseñas nunca se guardan tal cual las escribe el usuario.`,
+`Dos casos: <b>en tránsito</b> (mientras viaja) se protege con <b>HTTPS</b>; <b>en reposo</b> (guardado) las contraseñas se convierten en un <b>hash</b> con <code>password_hash()</code> y se comprueban con <code>password_verify()</code>. Un hash no se puede "descifrar".`,
+`No uses MD5 ni SHA1 para contraseñas. <code>password_hash</code> agrega "sal" automática (bcrypt/Argon2). Para datos que sí debes recuperar usa cifrado simétrico (<code>openssl_encrypt</code> con AES-256-GCM o <code>sodium</code>) y guarda las llaves fuera del código.`,
+`Guardar y verificar una contraseña`,`<?php
+$hash = password_hash("miClave123", PASSWORD_DEFAULT);
+// guarda $hash en la base de datos, no la clave
+if (password_verify("miClave123", $hash)) {
+  echo "Acceso permitido";
+}`,
+[t(`¿Qué protocolo cifra los datos mientras viajan por internet?`,[`HTTP`,`HTTPS`,`FTP`],1,`La S de HTTPS significa Secure (TLS).`),
+p(`¿Qué función comprueba una contraseña contra su hash?`,[`password_verify()`,`md5()`,`echo`],0,`Compara la clave escrita con el hash guardado.`)]),
+D(`3.14 / 3.14.1 POO: Declaración de una clase`,
+`La <b>programación orientada a objetos</b> modela cosas reales. Una <b>clase</b> es el molde (el plano de una casa) y cada objeto es una casa construida con ese plano. Se declara con la palabra <code>class</code>.`,
+`Una clase tiene <b>propiedades</b> (datos: nombre, precio) y <b>métodos</b> (acciones: mostrar, aumentar). Por convención, el nombre empieza con mayúscula y se guarda una clase por archivo.`,
+`Beneficios: reutilizar, encapsular y mantener. Propiedades tipadas, <code>readonly</code>, <code>static</code>, interfaces, herencia y <i>traits</i>. Con PSR-4, el nombre de la clase coincide con el del archivo.`,
+`Clase Producto`,`<?php
+class Producto {
+  public string $nombre;
+  public float $precio;
+
+  public function mostrar(): string {
+    return "{$this->nombre}: B/. {$this->precio}";
+  }
+}`,
+[t(`¿Qué es una clase?`,[`Un molde para crear objetos`,`Un tipo de bucle`,`Una base de datos`],0,`La clase define cómo serán los objetos.`),
+p(`¿Qué palabra se usa para declarar una clase?`,[`function`,`class`,`object`],1,`class Nombre { ... }`)]),
+D(`3.14.2 Miembros privados y públicos`,
+`Los <b>miembros</b> son las propiedades y métodos de una clase. <b>public</b>: cualquiera puede usarlo. <b>private</b>: solo la propia clase. En una tienda, el mostrador es público y la bodega es privada.`,
+`Hacer privadas las propiedades protege los datos (<b>encapsulamiento</b>). Para leerlas o cambiarlas se usan métodos públicos (<b>getters</b> y <b>setters</b>) donde puedes validar. <code>protected</code> permite acceso a las clases hijas.`,
+`Expón lo mínimo. Un setter puede rechazar valores inválidos (saldo negativo). PHP 8.1 ofrece <code>readonly</code> para propiedades que no cambian tras crearse.`,
+`Cuenta protegida`,`<?php
+class Cuenta {
+  private float $saldo = 0;
+  public function depositar(float $m): void {
+    if ($m > 0) { $this->saldo += $m; }
+  }
+  public function getSaldo(): float { return $this->saldo; }
+}`,
+[t(`¿Qué palabra impide usar una propiedad desde fuera de la clase?`,[`public`,`private`,`echo`],1,`private limita el acceso a la propia clase.`),
+p(`Si $saldo es private, ¿cómo lo consultas desde fuera?`,[`$c->saldo`,`$c->getSaldo()`,`Cuenta.saldo`],1,`A través de un método público (getter).`)]),
+D(`3.14.3 Creación de objetos`,
+`Un <b>objeto</b> es una "copia real" creada desde la clase. Se crea con <code>new</code>: <code>$p = new Producto();</code>. Del mismo molde puedes crear muchos objetos.`,
+`Cada objeto tiene sus propios valores: uno puede ser "Mouse" y otro "Teclado". Crear un objeto se llama <b>instanciar</b>, y el objeto es una <b>instancia</b>.`,
+`Los objetos se asignan por identificador: <code>$b = $a</code> apunta al <b>mismo</b> objeto; usa <code>clone</code> para copiarlo. Comprueba la clase con <code>instanceof</code>.`,
+`Crear instancias`,`<?php
+$a = new Producto();
+$b = new Producto();   // otro objeto, mismo molde
+var_dump($a instanceof Producto); // bool(true)`,
+[t(`¿Qué palabra clave crea un objeto?`,[`new`,`make`,`create`],0,`new NombreClase() crea una instancia.`),
+p(`¿Cuántos objetos puedes crear con una sola clase?`,[`Solo uno`,`Todos los que necesites`,`Dos`],1,`La clase es un molde reutilizable.`)]),
+D(`3.14.4 Acceso a los miembros de un objeto`,
+`Para usar una propiedad o método de un objeto se usa la flecha <code>-&gt;</code>: <code>$p-&gt;nombre</code> y <code>$p-&gt;mostrar()</code>. Dentro de la clase, el objeto se nombra a sí mismo con <code>$this</code>.`,
+`Los miembros <b>static</b> pertenecen a la clase, no al objeto, y se usan con <code>::</code>: <code>Producto::$total</code>. Las constantes de clase también: <code>Producto::IVA</code>.`,
+`Encadenamiento (<code>$o-&gt;a()-&gt;b()</code> si los métodos devuelven <code>$this</code>), operador nullsafe <code>?-&gt;</code> (PHP 8) y métodos mágicos <code>__get</code>/<code>__set</code>.`,
+`Usar un objeto`,`<?php
+$p = new Producto();
+$p->nombre = "Mouse";
+$p->precio = 12.5;
+echo $p->mostrar();   // Mouse: B/. 12.5`,
+[t(`¿Qué operador accede a una propiedad de un objeto?`,[`-&gt;`,`::`,`=&gt;`],0,`$objeto->propiedad`),
+p(`Dentro de una clase, ¿cómo te refieres al propio objeto?`,[`$this`,`$self`,`$me`],0,`$this representa el objeto actual.`)]),
+D(`3.14.5 Constructores`,
+`El <b>constructor</b> es un método especial que se ejecuta solo al crear el objeto con <code>new</code>. Sirve para darle valores iniciales, como llenar la ficha al registrarse.`,
+`Se llama <code>__construct</code> y recibe parámetros: <code>new Producto("Mouse", 12.5)</code>. Así el objeto nace completo y válido. También existe el destructor <code>__destruct</code>.`,
+`PHP 8 permite <i>constructor promotion</i>: declaras y asignas propiedades en los parámetros. Inyecta dependencias (como la conexión PDO) por el constructor.`,
+`Constructor con promoción`,`<?php
+class Producto {
+  public function __construct(
+    private string $nombre,
+    private float $precio
+  ) {}
+}
+$p = new Producto("Mouse", 12.5);`,
+[t(`¿Cómo se llama el método que corre automáticamente al crear un objeto?`,[`__construct`,`__start`,`iniciar`],0,`__construct es el constructor.`),
+p(`¿Qué ocurre con new Producto("Mouse", 12.5)?`,[`Se ejecuta __construct con esos valores`,`Se borra la clase`,`No pasa nada`],0,`Los argumentos llegan a los parámetros del constructor.`)]),
+D(`3.14.6 Funciones require() e include()`,
+`Cuando el proyecto crece, separas el código en varios archivos (clases, menú, conexión). Para <b>traerlos</b> a otro archivo usas <code>include</code> o <code>require</code>, como copiar un capítulo dentro de un libro.`,
+`Si el archivo no existe, <code>include</code> da una advertencia y sigue; <code>require</code> da un error fatal y se detiene. Las versiones <code>_once</code> evitan cargar el mismo archivo dos veces. Usa <code>require</code> para lo imprescindible.`,
+`Usa rutas absolutas con <code>__DIR__</code> para evitar errores. En proyectos modernos, el <b>autoload</b> de Composer carga las clases solo cuando se necesitan.`,
+`Dividir el código`,`<?php
+require_once __DIR__ . "/config/db.php";  // imprescindible
+include "menu.php";                       // opcional
+$p = new Producto("Mouse", 12.5);`,
+[t(`¿Qué ocurre si require no encuentra el archivo?`,[`Error fatal: el script se detiene`,`Solo una advertencia`,`Nada`],0,`include sigue; require se detiene.`),
+p(`¿Cuál usarías para cargar la conexión a la base de datos?`,[`require_once`,`include`,`echo`],0,`Sin conexión la app no funciona: debe ser obligatorio.`)]),
+D(`3.14.7 Seguridad en ficheros de biblioteca`,
+`Los archivos de biblioteca (clases, conexión, claves) no deben abrirse directo desde el navegador. Si alguien escribe su dirección, podría ver información delicada.`,
+`Guárdalos <b>fuera</b> de la carpeta pública (<code>public/</code> o <code>htdocs</code>). Si deben estar dentro, usa extensión <code>.php</code> (no <code>.inc</code> ni <code>.txt</code>, que se verían como texto) y protege la carpeta con <code>.htaccess</code>.`,
+`Nunca incluyas archivos con rutas dadas por el usuario (<code>include $_GET['p']</code>): abre la puerta a <b>LFI/RFI</b>. Usa listas blancas, <code>basename()</code> y permisos mínimos. Los secretos van en variables de entorno, no en Git.`,
+`Incluir archivos con lista blanca`,`<?php
+// MAL: el usuario controla el archivo
+// include $_GET["pagina"] . ".php";
+
+// BIEN: lista blanca
+$ok = ["inicio", "contacto"];
+$p = in_array($_GET["pagina"] ?? "", $ok) ? $_GET["pagina"] : "inicio";
+include __DIR__ . "/vistas/$p.php";`,
+[t(`¿Dónde es más seguro guardar un archivo con credenciales?`,[`Fuera de la carpeta pública`,`En public/ con nombre raro`,`Dentro del HTML`],0,`Lo que no es público no se puede pedir desde el navegador.`),
+p(`¿Qué riesgo tiene include $_GET["pagina"]?`,[`Ninguno`,`Que el usuario incluya archivos no previstos`,`Que sea lento`],1,`El usuario decide qué archivo se ejecuta.`)]),
+D(`3.14.8 Sobrecarga`,
+`Sobrecargar es hacer que una clase responda a cosas que no definiste. En PHP se logra con <b>métodos mágicos</b>: funciones especiales cuyo nombre empieza con dos guiones bajos.`,
+`<code>__get($n)</code> y <code>__set($n,$v)</code> se ejecutan al leer o escribir una propiedad inexistente o privada. <code>__call($n,$args)</code> se ejecuta al llamar un método que no existe. No es la sobrecarga de Java (varios métodos con el mismo nombre).`,
+`PHP no permite dos métodos con el mismo nombre; se simula con parámetros opcionales, tipos unión (<code>int|string</code>) o <code>...$args</code>. Los métodos mágicos dan flexibilidad pero dificultan depurar: úsalos con moderación.`,
+`Propiedades dinámicas`,`<?php
+class Magico {
+  private array $datos = [];
+  public function __set($n, $v) { $this->datos[$n] = $v; }
+  public function __get($n) { return $this->datos[$n] ?? null; }
+}
+$m = new Magico();
+$m->color = "rojo";
+echo $m->color;   // rojo`,
+[t(`¿Qué método mágico se ejecuta al llamar un método inexistente?`,[`__call`,`__get`,`__construct`],0,`__call captura llamadas a métodos no definidos.`),
+p(`¿Qué ejecuta $m->color = "rojo" si color no existe en la clase?`,[`__set`,`__get`,`__destruct`],0,`__set se activa al escribir una propiedad inexistente.`)])
+];
+const F=[
+t(`¿Dónde se ejecuta el código PHP?`,[`En el navegador`,`En el servidor`,`En el teléfono`],1,`El navegador solo recibe HTML.`),
+t(`¿Con qué símbolo empieza una variable en PHP?`,[`$`,`&`,`%`],0,`Ejemplo: $edad.`),
+t(`¿Qué bucle se repite mientras una condición sea verdadera?`,[`if`,`while`,`match`],1,`while evalúa la condición antes de cada vuelta.`),
+t(`¿Qué método de envío muestra los datos en la URL?`,[`GET`,`POST`,`HTTPS`],0,`GET usa ?campo=valor.`),
+t(`htmlspecialchars() protege principalmente contra...`,[`Fallos de luz`,`XSS`,`Virus del disco`],1,`Evita que se inyecte código en tu página.`),
+t(`¿Qué función debes usar para guardar contraseñas?`,[`md5()`,`password_hash()`,`echo`],1,`Genera un hash seguro con sal.`),
+p(`¿Qué instrucción crea un objeto de la clase Cuenta?`,[`$c = new Cuenta();`,`$c = Cuenta;`,`class $c;`],0,`new crea la instancia.`),
+t(`Una propiedad private solo puede usarse...`,[`Desde cualquier archivo`,`Dentro de su propia clase`,`En el navegador`],1,`Es la base del encapsulamiento.`),
+p(`¿Qué método se ejecuta automáticamente al hacer new?`,[`__construct`,`__call`,`__get`],0,`Es el constructor.`),
+t(`¿Qué diferencia a require de include?`,[`require detiene el script si falta el archivo`,`include es más seguro`,`No hay diferencia`],0,`require produce un error fatal; include solo una advertencia.`)];
+const app=document.getElementById('app'),nav=document.getElementById('nav'),pb=document.getElementById('pb');
+const T=['Portada',...S.map(s=>s.n),'Evaluación final'];
+let cur=0,lv={},done={},fin={};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function quiz(qs,id){return qs.map((q,i)=>`<div class="qz" data-id="${id}-${i}" data-a="${q.a}" data-e="${q.e.replace(/"/g,'&quot;')}"><span class="t">${q.t}</span><p>${q.q}</p>${q.o.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}<div class="fb"></div></div>`).join('')}
+function render(){
+ nav.innerHTML=T.map((t,i)=>`<button class="${i==cur?'on':''} ${done[i]?'done':''}" data-i="${i}">${t}</button>`).join('');
+ nav.classList.remove('open');nav.children[cur].scrollIntoView({block:'nearest'});pb.style.width=(cur/(T.length-1)*100)+'%';
+ document.getElementById('pv').disabled=cur==0;
+ document.getElementById('nx').disabled=cur==T.length-1;
+ let h='';
+ if(cur==0){h=`<div class="hero"><span class="pill">Módulo III · Programación de Aplicaciones Web</span><h1>Unidad II: PHP</h1><p>Un recorrido de cero a experto: cada tema empieza con ideas simples y termina con lo que hacen los profesionales. Empezamos desde cero, sin suponer nada, y avanzamos hasta la práctica profesional. Después de cada punto, practica con preguntas teóricas y prácticas.</p><div class="duo"><div><p class="cap">Lo que escribes (PHP, en el servidor)</p><pre>${esc('<?php\n$nombre = "Ana";\necho "<h1>Hola, $nombre</h1>";')}</pre></div><div><p class="cap">Lo que recibe el navegador (HTML)</p><pre>${esc('<h1>Hola, Ana</h1>')}</pre></div></div><button class="btn" onclick="go(1)">Comenzar →</button></div>`}
+ else if(cur<T.length-1){const s=S[cur-1],L=lv[cur]||0;
+  h=`<h2>${s.n}</h2><div class="tabs">${['Desde cero','Intermedio','Experto'].map((x,i)=>`<button class="${i==L?'on':''}" data-l="${i}">${i+1}. ${x}</button>`).join('')}</div><div class="lv">${s.lv[L]}</div><div class="ex"><p class="cap">Ejemplo · ${s.code[0]}</p><pre>${esc(s.code[1])}</pre></div><h3>Practica</h3>${quiz(s.qs,'s'+cur)}`}
+ else{h=`<h2>Evaluación final</h2><p>10 preguntas para cerrar la unidad.</p><div class="score" id="sc">Aciertos: 0 / 10</div>${quiz(F,'f')}`}
+ app.innerHTML=h;scrollTo(0,0);
+}
+function go(i){cur=Math.max(0,Math.min(T.length-1,i));render()}
+document.getElementById('pv').onclick=()=>go(cur-1);
+document.getElementById('nx').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+app.onclick=e=>{
+ const t=e.target.closest('[data-l]');if(t){lv[cur]=+t.dataset.l;const y=scrollY;render();scrollTo(0,y);return}
+ const o=e.target.closest('.op');if(!o)return;
+ const q=o.closest('.qz'),a=+q.dataset.a,j=+o.dataset.j,ok=j==a;
+ q.querySelectorAll('.op').forEach((b,k)=>{b.disabled=true;if(k==a)b.classList.add('ok');else if(k==j)b.classList.add('ko')});
+ const fb=q.querySelector('.fb');fb.style.display='block';fb.textContent=(ok?'¡Correcto! ':'Casi. ')+q.dataset.e;
+ if(cur==T.length-1){fin[q.dataset.id]=ok;const n=Object.values(fin).filter(Boolean).length,c=Object.keys(fin).length;
+  document.getElementById('sc').textContent='Aciertos: '+n+' / 10'+(c==10?(n>=9?' · ¡Excelente, dominas el tema!':n>=6?' · Buen trabajo, repasa los puntos fallados.':' · Repasa la unidad y vuelve a intentarlo.'):'')}
+ else{done[cur]=app.querySelectorAll('.op:disabled').length>=S[cur-1].qs.length*3;nav.children[cur].classList.toggle('done',!!done[cur])}
+};
+const th=document.getElementById('th'),R=document.documentElement,isD=()=>(R.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))=='dark',lab=()=>th.textContent=isD()?'☀️ Claro':'🌙 Oscuro';
+th.onclick=()=>{R.dataset.theme=isD()?'light':'dark';lab()};lab();
+document.getElementById('mn').onclick=()=>nav.classList.toggle('open');
+render();
+</script>
+</body>
+</html>
