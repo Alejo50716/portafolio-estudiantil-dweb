@@ -1,3 +1,3 @@
 # Laboratorio 8
 
-La carpeta `solucion/` contiene los archivos encontrados en la computadora. La entrega en Teams figuraba como no entregada, por lo que esta copia se conserva como trabajo localizado sin afirmar que fuera la versión presentada.
+La carpeta `solucion/` reúne una copia de trabajo encontrada en la computadora. Incluye código PHP parcialmente desarrollado, pero no constituye una solución completa: `estudiante.json`, la evidencia de instalación y `REFLEXION.md` están sin completar, y no se encontraron las capturas requeridas. La tarea figuraba como no entregada en Teams.
