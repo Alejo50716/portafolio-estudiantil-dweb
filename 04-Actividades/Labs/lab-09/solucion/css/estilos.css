@@ -1,0 +1,75 @@
+/* Lab 9 · estilos base (puedes ampliarlos) */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f4f6f9;
+  color: #222;
+}
+header, footer {
+  background: #1f3a5f;
+  color: #fff;
+  padding: 12px 24px;
+}
+main {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 16px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+}
+.resultado {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #eef1f5;
+}
+
+.ok {
+  background: #e2f4e7;
+  color: #185a2d;
+  border-left: 4px solid #378451;
+}
+.error {
+  background: #fde5e5;
+  color: #8c2525;
+  border-left: 4px solid #bd4343;
+}
+header {
+  padding: 28px 24px;
+}
+h2 {
+  color: #1f3a5f;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#autor {
+  margin-bottom: 0;
+}
+#ej5-total {
+  font-weight: bold;
+  color: #1f3a5f;
+}
+footer {
+  text-align: center;
+  line-height: 1.6;
+}
+@media (max-width: 480px) {
+  main {
+    padding: 0 12px;
+  }
+  header {
+    padding: 24px 16px;
+  }
+  #ej0-tipos th, #ej0-tipos td {
+    padding: 10px 8px;
+  }
+}
+

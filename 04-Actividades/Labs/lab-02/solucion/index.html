@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Ariel Jimenez [dato omitido] Alejandro Saenz [dato omitido]">
+    <title>Laboratorio 2 - UTP</title>
+ 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            padding: 20px;
+        }
+ 
+        .contenedor {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+ 
+        .campo {
+            margin-bottom: 12px;
+        }
+ 
+        label {
+            display: block;
+            font-weight: bold;
+        }
+ 
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+ 
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+ 
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+ 
+<body>
+ 
+    <main class="contenedor">
+ 
+        <h1>Portal de Registro Académico</h1>
+ 
+        <form action="#" method="POST">
+ 
+            <fieldset>
+                <legend>Datos del Estudiante</legend>
+ 
+                <div class="campo">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+ 
+                <div class="campo">
+                    <label for="correo">Correo Electrónico:</label>
+                    <input type="email" id="correo" name="correo" required>
+                </div>
+ 
+                <div class="campo">
+                    <label for="contrasena">Contraseña:</label>
+                    <input type="password" id="contrasena" name="contrasena" required>
+                </div>
+ 
+                <button type="submit">Guardar Registro</button>
+ 
+            </fieldset>
+ 
+        </form>
+ 
+        <table>
+ 
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Asignatura</th>
+                </tr>
+            </thead>
+ 
+            <tbody>
+                <tr>
+                    <td>1024</td>
+                    <td>Desarrollo Web</td>
+                </tr>
+            </tbody>
+ 
+        </table>
+ 
+    </main>
+ 
+</body>
+</html>
