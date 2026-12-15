@@ -1,7 +1,9 @@
-# Reflexión — Parcial oral 3
+# Reflexión — Parcial 3
 
 **Nota aproximada:** 78.
 
-La planificación situaba el tercer parcial durante el módulo IV y mencionaba la integración de PHP, MySQL y PDO. Repasar las conexiones y consultas fue útil para entender cómo una aplicación almacena y recupera información.
+La planificación situaba el tercer parcial durante el módulo IV y mencionaba la integración de PHP, MySQL y PDO. Estudiar las conexiones y consultas me ayudó a entender cómo una aplicación almacena y recupera información de una base de datos.
 
-Para mejorar, practicaría la explicación de las consultas preparadas, la validación y el manejo de errores con ejemplos. La modalidad real, los temas concretos y lo que dominé necesitan confirmación personal: la planificación describía una evaluación práctica y el portafolio la identifica como oral.
+Para mejorar, practicaría cómo explicar las consultas preparadas, la validación de datos y el manejo de errores con ejemplos concretos. Repasaría cada paso desde el formulario hasta la consulta en la base de datos.
+
+*La planificación describía una evaluación práctica y el instructivo del portafolio habla de parciales orales. Conviene confirmar la modalidad, los temas concretos y mi experiencia específica.*

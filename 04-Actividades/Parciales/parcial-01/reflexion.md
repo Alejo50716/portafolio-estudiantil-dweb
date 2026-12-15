@@ -2,6 +2,8 @@
 
 **Nota aproximada:** 78.
 
-La planificación ubicaba el primer parcial durante el módulo II, dedicado a HTML5 y CSS3. Repasar la estructura de las páginas y la aplicación de estilos me ayudó a organizar mejor las ideas antes de explicarlas.
+La planificación ubicaba el primer parcial durante el módulo II, dedicado a HTML5 y CSS3. Al repasar la estructura de las páginas y las hojas de estilo, comprendí mejor cómo separar el contenido de su presentación y cómo organizar un formulario o una tabla.
 
-Para mejorar, practicaría la explicación oral con ejemplos breves de etiquetas, formularios y selectores, y dedicaría más tiempo a responder preguntas sin depender de apuntes. Los temas concretos evaluados y lo que dominé necesitan confirmación personal.
+Para mejorar mi preparación, practicaría la explicación oral con ejemplos breves de etiquetas, formularios y selectores, y respondería preguntas sin depender de apuntes. Revisaría con más cuidado la relación entre los elementos HTML y las reglas de CSS.
+
+*La descripción se basa en el módulo previsto para esta evaluación; conviene confirmar los temas que se preguntaron y mi experiencia específica.*

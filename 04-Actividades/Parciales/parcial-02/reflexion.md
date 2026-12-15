@@ -2,6 +2,8 @@
 
 **Nota aproximada:** 78.
 
-La planificación ubicaba el segundo parcial durante el módulo III, centrado en aplicaciones web y PHP. El repaso de la relación entre el navegador, el servidor y el procesamiento de datos me sirvió para conectar los ejercicios con el funcionamiento de una aplicación.
+La planificación ubicaba el segundo parcial durante el módulo III, centrado en aplicaciones web y PHP. El estudio de la relación entre el navegador, el servidor y el procesamiento de datos me ayudó a conectar los ejercicios con el funcionamiento de una aplicación.
 
-Me prepararía mejor haciendo pequeños ejemplos y practicando cómo explicar el flujo de los datos y la lógica de cada paso. Los temas concretos evaluados y lo que dominé necesitan confirmación personal.
+Para mejorar, prepararía pequeños ejemplos de variables, estructuras de control y formularios, y practicaría explicar el recorrido de los datos paso a paso. También repasaría con más detenimiento la validación de entradas y la organización del código.
+
+*La descripción se basa en el módulo previsto para esta evaluación; conviene confirmar los temas que se preguntaron y mi experiencia específica.*
