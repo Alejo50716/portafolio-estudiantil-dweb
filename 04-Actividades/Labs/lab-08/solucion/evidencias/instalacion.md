@@ -1,12 +1,12 @@
 # Evidencia de instalación (Etapa 1)
 
-Reemplaza cada `...` con TU información real (copiada de tu equipo, no inventada).
+- **Sistema operativo:** Windows.
+- **Paquete usado:** PHP y MariaDB disponibles localmente, en carpetas de verificación.
+- **Versión de PHP:** 8.2.35.
+- **Servidor web:** servidor integrado de PHP (`php -S`), utilizado para las pruebas locales.
+- **Base de datos:** MariaDB 11.4.13, instancia de prueba aislada.
+- **Puerto de MariaDB:** 13318 en la prueba.
+- **Ruta:** carpeta local `verification/lab8-revision` del equipo.
+- **Problema encontrado y solución:** la plantilla no incluía un servidor configurado ni datos de conexión. Se habilitó la extensión mysqli en una configuración local y se preparó una instancia independiente de MariaDB para verificar la conexión, sin modificar bases existentes.
 
-- **Sistema operativo:** ...
-- **Paquete usado:** ...  (XAMPP / Laragon / MAMP / LAMP manual)
-- **Versión de PHP:** ...  (salida de `php -v`, ej. 8.2.12)
-- **Servidor web:** ...  (Apache o Nginx, con versión)
-- **Base de datos:** ...  (MariaDB o MySQL, con versión)
-- **Puerto del servidor web:** ...
-- **Ruta de instalación:** ...
-- **Problema encontrado y cómo lo resolviste:** ...  (mínimo 15 palabras, con tus palabras)
+La guía solicita Apache o Nginx y capturas de phpinfo y phpMyAdmin; esta prueba con el servidor integrado no acredita esos requisitos. Las pruebas se realizaron al preparar el portafolio, no como constancia de una entrega anterior.

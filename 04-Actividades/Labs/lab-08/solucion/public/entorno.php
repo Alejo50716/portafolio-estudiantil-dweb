@@ -4,6 +4,9 @@ require_once __DIR__ . '/../lib/estudiante.php';
 
 // Los datos personales y la conexión se guardan fuera de esta página.
 $est = cargar_estudiante();
+if (empty($est['cedula'])) {
+    throw new RuntimeException('Indica LAB8_CEDULA en el entorno local.');
+}
 $cfg = require __DIR__ . '/../config/db.php';
 $db = new mysqli($cfg['host'], $cfg['user'], $cfg['pass'], $cfg['name'], (int) $cfg['port']);
 $db->set_charset('utf8mb4');

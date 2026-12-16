@@ -6,6 +6,9 @@ define('SEMILLA_LAB8', 'WEB2026-L8');
 const LAB_NUMERO = 8;
 require_once __DIR__ . '/../lib/estudiante.php';
 $est = cargar_estudiante();
+if (empty($est['cedula'])) {
+    throw new RuntimeException('Indica LAB8_CEDULA en el entorno local.');
+}
 
 // Cada fragmento de la huella se utiliza para obtener un valor del ejercicio.
 $huella = hash('sha256', $est['cedula'] . '|' . SEMILLA_LAB8);
